@@ -6,20 +6,20 @@ require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/RecettesManager.php';
 
 $rubriques = [
-    'chef'   => 'Le livre du chef',
-    'carnet' => 'Mon carnet',
+    'chef'   => 'rubrique_chef',
+    'carnet' => 'rubrique_carnet',
 ];
 
 $rubrique = filter_input(INPUT_GET, 'rubrique') ?? 'chef';
 
 $erreur = null;
 $recettes = [];
-$titrePage = 'Recettes'; //titre de l'onglet, utilisé par head.php
+$titrePage = $traducteur->t('nav_recettes'); //titre de l'onglet, utilisé par head.php
 
 if (!array_key_exists($rubrique, $rubriques)) {
-    $erreur = "Cette rubrique n'existe pas.";
+    $erreur = 'erreur_rubrique';
 } else {
-    $titrePage = $rubriques[$rubrique];
+    $titrePage = $traducteur->t($rubriques[$rubrique]);
 
     try {
         $manager = new RecettesManager(new Database());
@@ -31,7 +31,7 @@ if (!array_key_exists($rubrique, $rubriques)) {
         }
     } catch (RuntimeException $e) {
         error_log($e->getMessage());
-        $erreur = "Une erreur est survenue. Réessayez plus tard.";
+        $erreur = "erreur_generique";
     }
 }
 ?>
@@ -43,17 +43,17 @@ if (!array_key_exists($rubrique, $rubriques)) {
 
     <main>
         <nav>
-            <a href="recettes.php?rubrique=chef">Le livre du chef</a>
-            <a href="recettes.php?rubrique=carnet">Mon carnet</a>
+            <a href="recettes.php?rubrique=chef"><?= htmlspecialchars($traducteur->t('rubrique_chef')) ?></a>
+            <a href="recettes.php?rubrique=carnet"><?= htmlspecialchars($traducteur->t('rubrique_carnet')) ?></a>
         </nav>
 
         <h1><?= htmlspecialchars($titrePage) ?></h1>
-        <p><a href="creerRecette.php">Créer une recette</a></p>
+        <p><a href="creerRecette.php"><?= htmlspecialchars($traducteur->t('recette_creer')) ?></a></p>
 
         <?php if ($erreur !== null) { ?>
-            <p><?= htmlspecialchars($erreur) ?></p>
+            <p><?= htmlspecialchars($traducteur->t($erreur)) ?></p>
         <?php } elseif (count($recettes) === 0) { ?>
-            <p>Aucune recette pour le moment.</p>
+            <p><?= htmlspecialchars($traducteur->t('recettes_vide')) ?></p>
         <?php } ?>
 
         <ul>
@@ -64,17 +64,17 @@ if (!array_key_exists($rubrique, $rubriques)) {
                     </a>
 
                     <?php if ($recette->getTempsPreparation() !== null) { ?>
-                        - <?= (int) $recette->getTempsPreparation() ?> min
+                        - <?= htmlspecialchars(sprintf($traducteur->t('recette_duree'), $recette->getTempsPreparation())) ?>
                     <?php } ?>
 
                     <?php if ($recette->getIdDifficulte() !== null) { ?>
-                        - <?= htmlspecialchars(DIFFICULTES[$recette->getIdDifficulte()] ?? 'Inconnue') ?>
+                        - <?= htmlspecialchars($traducteur->t(DIFFICULTES[$recette->getIdDifficulte()] ?? 'difficulte_inconnue')) ?>
                     <?php } ?>
 
                     <?php if ($rubrique === 'carnet') { ?>
                         <form action="supprimerRecette.php" method="POST">
                             <input type="hidden" name="id" value="<?= (int) $recette->getId() ?>">
-                            <button type="submit">Supprimer</button>
+                            <button type="submit"><?= htmlspecialchars($traducteur->t('bouton_supprimer')) ?></button>
                         </form>
                     <?php } ?>
                 </li>
