@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($traducteur->getLangue()) ?>">
 
 <head>
     <meta charset="UTF-8">
