@@ -11,7 +11,7 @@ $erreur = null;
 $recette = null;
 
 if ($id === null || $id === false) {
-    $erreur = "Recette invalide.";
+    $erreur = 'recette_invalide';
 } else {
     try {
         $manager = new RecettesManager(new Database());
@@ -22,15 +22,15 @@ if ($id === null || $id === false) {
             $recette === null
             || (!$recette->getRecetteDeBase() && $recette->getIdUtilisateur() !== ID_UTILISATEUR_DEMO)
         ) {
-            $erreur = "Cette recette n'existe pas.";
+            $erreur = 'recette_introuvable';
         }
     } catch (RuntimeException $e) {
         error_log($e->getMessage());
-        $erreur = "Une erreur est survenue. Réessayez plus tard.";
+        $erreur = 'erreur_generique';
     }
 }
 
-$titrePage = ($erreur === null) ? $recette->getTitre() : 'Recette'; // titre de l'onglet, utilisé par head.php
+$titrePage = ($erreur === null) ? $recette->getTitre() : $traducteur->t('recette_titre_defaut');
 ?>
 
 <?php require __DIR__ . '/../components/head.php'; ?>
@@ -40,21 +40,24 @@ $titrePage = ($erreur === null) ? $recette->getTitre() : 'Recette'; // titre de 
 
     <main>
         <?php if ($erreur !== null) { ?>
-            <p><?= htmlspecialchars($erreur) ?></p>
+            <p><?= htmlspecialchars($traducteur->t($erreur)) ?></p>
         <?php } else { ?>
 
             <h1><?= htmlspecialchars($recette->getTitre()) ?></h1>
 
             <?php if ($recette->getTempsPreparation() !== null) { ?>
-                <p>Temps : <?= (int) $recette->getTempsPreparation() ?> min</p>
+                <p><?= htmlspecialchars(sprintf($traducteur->t('recette_temps'), $recette->getTempsPreparation())) ?></p>
             <?php } ?>
 
             <?php if ($recette->getNbPersonnes() !== null) { ?>
-                <p>Pour <?= (int) $recette->getNbPersonnes() ?> personne(s)</p>
+                <p><?= htmlspecialchars(sprintf($traducteur->t('recette_pour'), $recette->getNbPersonnes())) ?></p>
             <?php } ?>
 
             <?php if ($recette->getIdDifficulte() !== null) { ?>
-                <p>Difficulté : <?= htmlspecialchars(DIFFICULTES[$recette->getIdDifficulte()] ?? '') ?></p>
+                <p><?= htmlspecialchars(sprintf(
+                        $traducteur->t('recette_difficulte'),
+                        $traducteur->t(DIFFICULTES[$recette->getIdDifficulte()] ?? 'difficulte_inconnue')
+                    )) ?></p>
             <?php } ?>
 
             <?php if ($recette->getNotes() !== null) { ?>
@@ -62,10 +65,10 @@ $titrePage = ($erreur === null) ? $recette->getTitre() : 'Recette'; // titre de 
             <?php } ?>
 
             <?php if ($recette->getLien() !== null) { ?>
-                <p><a href="<?= htmlspecialchars($recette->getLien()) ?>">Voir la recette</a></p>
+                <p><a href="<?= htmlspecialchars($recette->getLien()) ?>"><?= htmlspecialchars($traducteur->t('recette_voir')) ?></a></p>
             <?php } ?>
 
-            <h2>Ingrédients</h2>
+            <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2>
             <ul>
                 <?php foreach ($recette->getIngredients() as $ingredient) { ?>
                     <li>
@@ -79,7 +82,7 @@ $titrePage = ($erreur === null) ? $recette->getTitre() : 'Recette'; // titre de 
         <?php } ?>
 
         <?php $rubriqueRetour = ($recette !== null && !$recette->getRecetteDeBase()) ? 'carnet' : 'chef'; ?>
-        <p><a href="recettes.php?rubrique=<?= $rubriqueRetour ?>">Voir les recettes</a></p>
+        <p><a href="recettes.php?rubrique=<?= $rubriqueRetour ?>"><?= htmlspecialchars($traducteur->t('recette_retour')) ?></a></p>
     </main>
 
     <?php require __DIR__ . '/../components/footer.php'; ?>
