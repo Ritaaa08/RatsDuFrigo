@@ -7,7 +7,7 @@ require_once __DIR__ . '/../src/classes/RecettesManager.php';
 require_once __DIR__ . '/../src/classes/IngredientsManager.php';
 
 $erreurs = [];
-$titrePage = 'Créer une recette'; // titre de l'onglet, utilisé par head.php
+$titrePage = $traducteur->t('recette_creer'); //titre de l'onglet, utilisé par head.php
 
 // Valeurs affichées dans le formulaire (vides au départ)
 $titre = '';
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreurs = $e->getErreurs();
     } catch (RuntimeException $e) {
         error_log($e->getMessage());
-        $erreurs[] = "Une erreur est survenue. Réessayez plus tard.";
+        $erreurs[] = 'erreur_generique';
     }
 }
 
@@ -76,7 +76,7 @@ try {
     $listeIngredients = (new IngredientsManager(new Database()))->getIngredients();
 } catch (Exception $e) {
     error_log($e->getMessage());
-    $erreurListe = "La liste des ingrédients est indisponible pour le moment.";
+    $erreurListe = 'erreur_creer_ingredients_indisponible';
 }
 ?>
 
@@ -86,43 +86,42 @@ try {
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
-        <h1>Créer une recette</h1>
+        <h1><?= htmlspecialchars($traducteur->t('recette_creer')) ?></h1>
 
         <?php if (!empty($erreurs)) { ?>
             <ul>
                 <?php foreach ($erreurs as $erreur) { ?>
-                    <li><?= htmlspecialchars($erreur) ?></li>
+                    <li><?= htmlspecialchars($traducteur->t($erreur)) ?></li>
                 <?php } ?>
             </ul>
         <?php } ?>
 
         <form action="creerRecette.php" method="POST">
-            <label for="titre">Titre</label><br>
+            <label for="titre"><?= htmlspecialchars($traducteur->t('creer_titre')) ?></label><br>
             <input type="text" id="titre" name="titre" maxlength="50" value="<?= htmlspecialchars($titre) ?>"><br>
 
-            <label for="notes">Notes</label><br>
+            <label for="notes"><?= htmlspecialchars($traducteur->t('creer_notes')) ?></label><br>
             <textarea id="notes" name="notes" maxlength="500"><?= htmlspecialchars($notes) ?></textarea><br>
 
-            <label for="lien">Lien</label><br>
+            <label for="lien"><?= htmlspecialchars($traducteur->t('creer_lien')) ?></label><br>
             <input type="text" id="lien" name="lien" value="<?= htmlspecialchars($lien) ?>"><br>
 
-            <label for="temps">Temps de préparation (min)</label><br>
+            <label for="temps"><?= htmlspecialchars($traducteur->t('creer_temps')) ?></label><br>
             <input type="number" id="temps" name="temps" min="1" value="<?= htmlspecialchars($temps) ?>"><br>
 
-            <label for="personnes">Nombre de personnes</label><br>
+            <label for="personnes"><?= htmlspecialchars($traducteur->t('creer_personnes')) ?></label><br>
             <input type="number" id="personnes" name="personnes" min="1" value="<?= htmlspecialchars($personnes) ?>"><br>
 
-            <label for="difficulte">Difficulté</label><br>
+            <label for="difficulte"><?= htmlspecialchars($traducteur->t('creer_difficulte')) ?></label><br>
             <select id="difficulte" name="difficulte">
                 <option value="">-</option>
                 <?php foreach (DIFFICULTES as $idDifficulte => $libelle) { ?>
-                    <option value="<?= $idDifficulte ?>" <?= $difficulte === (string) $idDifficulte ? 'selected' : '' ?>><?= htmlspecialchars($libelle) ?></option>
-                <?php } ?>
+                    <option value="<?= $idDifficulte ?>" <?= $difficulte === (string) $idDifficulte ? 'selected' : '' ?>><?= htmlspecialchars($traducteur->t($libelle)) ?></option> <?php } ?>
             </select><br>
 
-            <h2>Ingrédients</h2> <!--suggestion de l'IA-->
+            <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2> <!--suggestion de l'IA-->
             <?php if ($erreurListe !== null) { ?>
-                <p><?= htmlspecialchars($erreurListe) ?></p>
+                <p><?= htmlspecialchars($traducteur->t($erreurListe)) ?></p>
             <?php } ?>
             <?php for ($i = 0; $i < 3; $i++) { ?> <!--a chaque tour on créé un menu déroulant. Maximum trois ingrédients pour le moment-->
                 <select name="id_ingredient[<?= $i ?>]">
@@ -134,14 +133,14 @@ try {
                         </option>
                     <?php } ?>
                 </select>
-                <input type="text" name="quantite[<?= $i ?>]" maxlength="30" placeholder="Quantité"
+                <input type="text" name="quantite[<?= $i ?>]" maxlength="30" placeholder="<?= htmlspecialchars($traducteur->t('ajout_quantite')) ?>"
                     value="<?= htmlspecialchars($quantites[$i] ?? '') ?>"><br>
             <?php } ?>
 
-            <button type="submit">Enregistrer</button>
+            <button type="submit"><?= htmlspecialchars($traducteur->t('creer_enregistrer')) ?></button>
         </form>
 
-        <p><a href="recettes.php?rubrique=carnet">Retour au carnet</a></p>
+        <p><a href="recettes.php?rubrique=carnet"><?= htmlspecialchars($traducteur->t('creer_retour')) ?></a></p>
     </main>
 
     <?php require __DIR__ . '/../components/footer.php'; ?>
