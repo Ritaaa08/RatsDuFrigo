@@ -16,12 +16,12 @@ class Produit {
         $erreurs = [];
 
         if ($quantite < 1 || $quantite > 999) {
-            $erreurs[] = "La quantité doit être comprise entre 1 et 999.";
+            $erreurs[] = 'erreur_quantite';
         }
 
         $date = DateTime::createFromFormat('Y-m-d', $datePeremption);
         if ($date === false || $date->format('Y-m-d') !== $datePeremption) {
-            $erreurs[] = "La date de péremption n'est pas valide.";
+            $erreurs[] = 'erreur_date';
         }
 
         if (count($erreurs) > 0) {
@@ -62,19 +62,19 @@ class Produit {
         return (int) $aujourdhui->diff($peremption)->format('%r%a');
     }
 
-    // Niveaux d'urgence du cahier des charges
+    // Niveaux d'urgence du cahier des charges (renvoie une clé de traduction)
     public function getUrgence(): string {
         $jours = $this->getJoursRestants();
 
         if ($jours < 0) {
-            return 'périmé';
+            return 'urgence_perime';
         }
         if ($jours <= 2) {
-            return 'urgent';
+            return 'urgence_urgent';
         }
         if ($jours <= 5) {
-            return 'bientôt';
+            return 'urgence_bientot';
         }
-        return 'OK';
+        return 'urgence_ok';
     }
 }

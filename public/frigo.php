@@ -7,7 +7,7 @@ require_once __DIR__ . '/../src/constants.php';
 require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/ProduitsManager.php';
 
-$titrePage = 'Mon frigo';
+$titrePage = $traducteur->t('nav_frigo');
 $erreur = null;
 $produits = [];
 
@@ -16,7 +16,7 @@ try {
     $produits = $produitsManager->getProduits(ID_UTILISATEUR_DEMO);
 } catch (Exception $e) {
     error_log($e->getMessage());
-    $erreur = "Le frigo est indisponible pour le moment.";
+    $erreur = $traducteur->t('frigo_indisponible');
     // la base est en panne, alors un message simple
 }
 ?>
@@ -27,14 +27,14 @@ try {
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
-        <h1>Mon frigo</h1>
+        <h1><?= htmlspecialchars($traducteur->t('nav_frigo')) ?></h1>
 
-        <p><a href="ajouter-produit.php">Ajouter un produit</a></p>
+        <p><a href="ajouter-produit.php"><?= htmlspecialchars($traducteur->t('frigo_ajouter')) ?></a></p>
 
         <?php if ($erreur !== null) { ?>
             <p><?= htmlspecialchars($erreur) ?></p>
         <?php } elseif (count($produits) === 0) { ?>
-            <p>Ton frigo est vide.</p>
+            <p><?= htmlspecialchars($traducteur->t('frigo_vide')) ?></p>
         <?php } ?>
 
         <ul>
@@ -42,11 +42,11 @@ try {
                 <li>
                     <?= htmlspecialchars($produit->getNomIngredient()) ?>
                     × <?= htmlspecialchars($produit->getQuantite()) ?>
-                    — à consommer avant le <?= htmlspecialchars(date('d.m.Y', strtotime($produit->getDatePeremption()))) ?>
-                    (<?= htmlspecialchars($produit->getUrgence()) ?>)
+                    — <?= htmlspecialchars($traducteur->t('frigo_a_consommer')) ?> <?= htmlspecialchars(date($traducteur->t('format_date'), strtotime($produit->getDatePeremption()))) ?>
+                    (<?= htmlspecialchars($traducteur->t($produit->getUrgence())) ?>)
                     <form action="supprimer-produit.php" method="POST">
                         <input type="hidden" name="id" value="<?= htmlspecialchars($produit->getId()) ?>">
-                        <button type="submit">Supprimer</button>
+                        <button type="submit"><?= htmlspecialchars($traducteur->t('bouton_supprimer')) ?></button>
                     </form>
                 </li>
             <?php } ?>

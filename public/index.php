@@ -5,7 +5,7 @@ require_once __DIR__ . '/../src/langue.php';
 require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/IngredientsManager.php';
 
-$titrePage = "Catalogue d'ingrédients";
+$titrePage = $traducteur->t('catalogue_titre');
 $erreur = null;
 $ingredients = [];
 
@@ -14,7 +14,7 @@ try {
     $ingredients = $ingredientsManager->getIngredients();
 } catch (Exception $e) {
     error_log($e->getMessage());
-    $erreur = "Le catalogue est indisponible pour le moment.";
+    $erreur = $traducteur->t('catalogue_indisponible');
 }
 ?>
 
@@ -24,7 +24,7 @@ try {
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
-        <h1>Catalogue d'ingrédients</h1>
+        <h1><?= htmlspecialchars($traducteur->t('catalogue_titre')) ?></h1>
 
         <?php if ($erreur !== null) { ?>
             <p><?= htmlspecialchars($erreur) ?></p>
