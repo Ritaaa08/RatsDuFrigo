@@ -44,7 +44,7 @@ $traductions = [
         //recettes.php
         'rubrique_chef' => 'Le livre du chef',
         'rubrique_carnet' => 'Mon carnet',
-        'recettes_vide' => 'Aucune recette pour le moment',
+        'recettes_vide' => 'Aucune recette pour le moment.',
         'recette_creer' => 'Créer une recette',
         'recette_duree' => '%d min',
         'difficulte_facile' => 'Facile',
@@ -54,7 +54,7 @@ $traductions = [
         'erreur_rubrique' => 'Cette rubrique n\'existe pas.',
         'erreur_generique' => 'Une erreur est survenue. Réessayez plus tard.',
 
-        //src/classes/recette.php
+        //src/classes/Recette.php
         'erreur_recette_titre_obligatoire' => 'Le titre est obligatoire.',
         'erreur_recette_titre_long' => 'Le titre ne peut pas dépasser 50 caractères.',
         'erreur_recette_notes_longues' => 'Les notes ne peuvent pas dépasser 500 caractères.',
@@ -133,7 +133,7 @@ $traductions = [
         //recettes.php
         'rubrique_chef' => "The chef's book",
         'rubrique_carnet' => 'My notebook',
-        'recettes_vide' => 'No recipes yet',
+        'recettes_vide' => 'No recipes yet.',
         'recette_creer' => 'Create a recipe',
         'recette_duree' => '%d min',
         'difficulte_facile' => 'Easy',
@@ -143,7 +143,7 @@ $traductions = [
         'erreur_rubrique' => 'This section does not exist.',
         'erreur_generique' => 'Something went wrong. Please try again later.',
 
-        //src/classes/recette.php
+        //src/classes/Recette.php
         'erreur_recette_titre_obligatoire' => 'The title is required.',
         'erreur_recette_titre_long' => 'The title cannot exceed 50 characters.',
         'erreur_recette_notes_longues' => 'The notes cannot exceed 500 characters.',
@@ -160,7 +160,7 @@ $traductions = [
         //public/recette.php
         'recette_titre_defaut' => 'Recipe',
         'recette_temps' => 'Time: %d min',
-        'recette_pour' => 'For %d people',
+        'recette_pour' => 'For %d person(s)',
         'recette_difficulte' => 'Difficulty: %s',
         'recette_voir' => 'View the recipe',
         'recette_ingredients' => 'Ingredients',

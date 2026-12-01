@@ -23,6 +23,8 @@ Le détail du projet se trouve dans le
   produit.
 - **Recettes** : le livre du chef (recettes de base) et mon carnet (recettes
   personnelles). On peut voir, créer et supprimer une recette.
+- **Multilingue** : le site s'affiche en français ou en anglais, avec les
+  boutons FR / EN du menu.
 
 La connexion n'est pas encore faite : l'application utilise pour l'instant un
 utilisateur de démonstration (id 2).
@@ -61,6 +63,34 @@ utilisateur de démonstration (id 2).
    SQL, dans cet ordre : `schema.sql`, `donnees-reference.sql` et
    `donnees-test.sql`.
 5. Ouvrir le site sur <http://localhost:8080/public/index.php>.
+
+## Multilingue (français / anglais)
+
+- **Traductions** : tous les textes de l'interface sont dans
+  `src/traductions.php`, avec une clé par texte et sa version en français et en
+  anglais.
+- **Choix de la langue** : la langue est gardée 30 jours dans un cookie
+  `language`. Elle n'est acceptée que si elle fait partie de
+  `LANGUES_DISPONIBLES` (`src/constants.php`) ; sinon, le site s'affiche en
+  français.
+- **Classe `Traducteur`** : elle vérifie la langue dans son constructeur.
+  `$traducteur->t('cle')` renvoie le texte dans la langue choisie, sinon en
+  français, sinon la clé elle-même (ce qui montre qu'une traduction manque).
+- **Changement de langue** (`src/langue.php`) : les boutons FR / EN envoient un
+  formulaire (POST). La langue est vérifiée, le cookie est créé avec
+  `setcookie()` avant tout affichage (avec `HttpOnly` et `SameSite`), puis la
+  même page est rechargée.
+- **Classes** : `Produit` et `Recette` renvoient des clés de traduction au lieu
+  de phrases, et c'est la page qui les traduit. Une classe n'a pas besoin de
+  connaître la langue de l'utilisateur.
+- **Formats** : la date suit la langue (`d.m.Y` en français, `d/m/Y` en
+  anglais), tout comme l'attribut `<html lang>`.
+
+Limites :
+
+- Les données de la base (noms d'ingrédients, catégories, recettes) ne sont pas
+  traduites.
+- Le message « Une erreur est survenue » de `src/errors.php` reste en français.
 
 ## Sécurité
 
