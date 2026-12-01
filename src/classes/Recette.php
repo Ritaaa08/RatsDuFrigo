@@ -31,15 +31,15 @@ class Recette {
         //titre
         $titre = trim($titre);
         if ($titre === '') {
-            $erreurs[] = "Le titre est obligatoire.";
+            $erreurs[] = 'erreur_recette_titre_obligatoire';
         } elseif (mb_strlen($titre) > 50) {
-            $erreurs[] = "Le titre ne peut pas dépasser 50 caractères.";
+            $erreurs[] = 'erreur_recette_titre_long';
         }
 
         //note
         $notes = trim((string) $notes); //facultatif donc on indique que la note de cette recette est transformée de toute façon en string donc null -> ''. Trim pour enlever les espaces avant et après.
         if (mb_strlen($notes) > 500) {
-            $erreurs[] = "Les notes ne peuvent pas dépasser 500 caractères.";
+            $erreurs[] = 'erreur_recette_notes_longues';
         }
 
         //lien
@@ -48,30 +48,30 @@ class Recette {
             $protocole = strtolower((string) parse_url($lien, PHP_URL_SCHEME)); //suggestion de l'IA. On récolte la première partie entrée dans le lien pour faire les contrôles de sécurité.
             //parse_url coupe le lien pour récupérer 'https' et met tout en minuscule
             if (mb_strlen($lien) > 2048) {
-                $erreurs[] = "Le lien ne peut pas dépasser 2048 caractères.";
+                $erreurs[] = 'erreur_recette_lien_long';
             } elseif (!in_array($protocole, ['http', 'https'], true)) { //si il n'y a pas http ou https dans le lien...
-                $erreurs[] = "Le lien doit commencer par http:// ou https://.";
+                $erreurs[] = 'erreur_recette_lien_protocole';
             }
         }
 
         //règle spéciale : il faut au moins un lien OU une note.
         if ($notes === '' && $lien === '') {
-            $erreurs[] = "Indiquez au moins des notes ou un lien.";
+            $erreurs[] = 'erreur_recette_notes_ou_lien';
         }
 
         //temps preparation
         if ($tempsPreparation !== null && ($tempsPreparation < 1 || $tempsPreparation > 9999)) {
-            $erreurs[] = "Durée invalide : elle doit être comprise entre 1 et 9999 minutes.";
+            $erreurs[] = 'erreur_recette_temps';
         }
 
         //nombre de personnes
         if ($nbPersonnes !== null && ($nbPersonnes < 1 || $nbPersonnes > 100)) {
-            $erreurs[] = "Nombre de personnes invalide : il doit être entre 1 et 100.";
+            $erreurs[] = 'erreur_recette_personnes';
         }
 
         //difficulté
         if ($idDifficulte !== null && !array_key_exists($idDifficulte, DIFFICULTES)) {
-            $erreurs[] = "La difficulté choisie n'existe pas.";
+            $erreurs[] = 'erreur_recette_difficulte';
         }
 
         if (count($erreurs) > 0) {
@@ -134,19 +134,19 @@ class Recette {
 
         //ingrédients : au moins un, et pas deux fois le même. Chaque ingrédient est un tableau. On a donc un tableau de fiches d'ingrédients.
         if (count($ingredients) === 0) {
-            $erreurs[] = "Ajoutez au moins un ingrédient.";
+            $erreurs[] = 'erreur_recette_ingredient_requis';
         }
         $dejaVus = []; //liste d'id ingrédients déjà rencontrés
         foreach ($ingredients as $ingredient) { //pour chaque fiche...
             $id = $ingredient['id_ingredient'];
             if (in_array($id, $dejaVus, true)) { //"num dans la liste des ingrédients déjà vu ?" Si oui...
-                $erreurs[] = "Un ingrédient ne peut être ajouté qu'une seule fois.";
+                $erreurs[] = 'erreur_recette_ingredient_doublon';
                 break;
             }
             $dejaVus[] = $id; //Si ce n'est pas le cas on ajoute l'ingrédient dans la liste des déjà-vus
 
             if ($ingredient['quantite'] !== null && mb_strlen($ingredient['quantite']) > 30) {
-                $erreurs[] = "La quantité ne peut pas dépasser 30 caractères.";
+                $erreurs[] = 'erreur_recette_quantite_longue';
                 break;
             }
         }
