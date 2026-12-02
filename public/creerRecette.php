@@ -130,7 +130,7 @@ try {
                     <?php foreach ($listeIngredients as $ingredient) { ?>
                         <option value="<?= (int) $ingredient->getId() ?>"
                             <?= ($idsIngredients[$i] ?? '') === (string) $ingredient->getId() ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($ingredient->getNom()) ?>
+                            <?= htmlspecialchars($traducteur->t('ingredient_' . $ingredient->getId(), $ingredient->getNom())) ?>
                         </option>
                     <?php } ?>
                 </select>

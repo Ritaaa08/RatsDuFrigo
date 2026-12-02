@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && count($erreurs) === 0) {
                 <option value=""><?= htmlspecialchars($traducteur->t('ajout_choisir')) ?></option>
                 <?php foreach ($ingredients as $ingredient) { ?>
                     <option value="<?= htmlspecialchars($ingredient->getId()) ?>" <?= $idIngredient === (string) $ingredient->getId() ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($ingredient->getNom()) ?>
+                        <?= htmlspecialchars($traducteur->t('ingredient_' . $ingredient->getId(), $ingredient->getNom())) ?>
                     </option>
                 <?php } ?>
             </select><br>

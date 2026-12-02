@@ -32,7 +32,7 @@ try {
 
         <ul>
             <?php foreach ($ingredients as $ingredient) { ?>
-                <li><?= htmlspecialchars($ingredient->getNom()) ?> (<?= htmlspecialchars($ingredient->getCategorie()) ?>)</li>
+                <li><?= htmlspecialchars($traducteur->t('ingredient_' . $ingredient->getId(), $ingredient->getNom())) ?> (<?= htmlspecialchars($traducteur->t('categorie_' . $ingredient->getIdCategorie(), $ingredient->getCategorie())) ?>)</li>
             <?php } ?>
         </ul>
     </main>

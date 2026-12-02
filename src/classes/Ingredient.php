@@ -3,11 +3,13 @@
 class Ingredient {
     private int $id;
     private string $nom;
+    private int $idCategorie;
     private string $categorie;
 
-    public function __construct(int $id, string $nom, string $categorie) {
+    public function __construct(int $id, string $nom, int $idCategorie, string $categorie) {
         $this->id = $id;
         $this->nom = $nom;
+        $this->idCategorie = $idCategorie;
         $this->categorie = $categorie;
     }
 
@@ -17,6 +19,10 @@ class Ingredient {
 
     public function getNom(): string {
         return $this->nom;
+    }
+
+    public function getIdCategorie(): int {
+        return $this->idCategorie;
     }
 
     public function getCategorie(): string {

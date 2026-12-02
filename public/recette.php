@@ -72,7 +72,7 @@ $titrePage = ($erreur === null) ? $recette->getTitre() : $traducteur->t('recette
             <ul>
                 <?php foreach ($recette->getIngredients() as $ingredient) { ?>
                     <li>
-                        <?= htmlspecialchars($ingredient['nom']) ?>
+                        <?= htmlspecialchars($traducteur->t('ingredient_' . $ingredient['id_ingredient'], $ingredient['nom'])) ?>
                         <?php if ($ingredient['quantite'] !== null) { ?>
                             : <?= htmlspecialchars($ingredient['quantite']) ?>
                         <?php } ?>

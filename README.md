@@ -88,9 +88,14 @@ utilisateur de démonstration (id 2).
 
 Limites :
 
-- Les données de la base (noms d'ingrédients, catégories, recettes) ne sont pas
-  traduites.
-- Le message « Une erreur est survenue » de `src/errors.php` reste en français.
+- Les recettes (titre, notes, quantités) sont écrites par les utilisateurs et
+  restent dans leur langue d'origine.
+- Les noms des ingrédients et des catégories viennent de la base. Leur version
+  anglaise est dans `src/traductions.php` (clés `ingredient_<id>` et
+  `categorie_<id>`) ; un nouvel ingrédient sans traduction s'affiche avec son
+  nom de la base.
+- Le message d'erreur générique de `src/errors.php` s'affiche en français et en
+  anglais.
 
 ## Sécurité
 
