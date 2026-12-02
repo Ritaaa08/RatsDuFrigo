@@ -86,16 +86,19 @@ utilisateur de démonstration (id 2).
 - **Formats** : la date suit la langue (`d.m.Y` en français, `d/m/Y` en
   anglais), tout comme l'attribut `<html lang>`.
 
-Limites :
+Limites et cas particuliers :
 
-- Les recettes (titre, notes, quantités) sont écrites par les utilisateurs et
-  restent dans leur langue d'origine.
-- Les noms des ingrédients et des catégories viennent de la base. Leur version
-  anglaise est dans `src/traductions.php` (clés `ingredient_<id>` et
-  `categorie_<id>`) ; un nouvel ingrédient sans traduction s'affiche avec son
-  nom de la base.
-- Le message d'erreur générique de `src/errors.php` s'affiche en français et en
-  anglais.
+- **Recettes** : le titre, les notes et les quantités sont écrits par les
+  utilisateurs. Ils ne sont pas traduits et restent dans leur langue d'origine.
+- **Ingrédients et catégories** : leurs noms viennent de la base de données. La
+  version anglaise est dans `src/traductions.php`, avec les clés
+  `ingredient_<id>` et `categorie_<id>`. Un nouvel ingrédient sans traduction
+  s'affiche avec son nom de la base.
+- **Ordre du catalogue** : en anglais, le catalogue reste trié selon les noms
+  français, car c'est la base de données qui fait le tri.
+- **Message d'erreur** : le message d'erreur générique (`src/errors.php`)
+  s'affiche en français et en anglais en même temps. Il doit pouvoir s'afficher
+  même si le traducteur n'a pas pu se charger.
 
 ## Sécurité
 
@@ -143,5 +146,18 @@ Pour les séances 5 à 7, nous l'avons aussi utilisé pour :
   erreurs) et proposer des corrections ;
 - tester les pages et nous guider pour Git (branches, pull requests) quand on a
   eu des difficultés.
+
+Pour la séance 8 (multilingue), nous l'avons utilisé pour :
+
+- traduire le reste des textes en anglais, après avoir traduit les premiers à la
+  main, pour gagner du temps sur un travail répétitif ;
+- créer la méthode `t()` de la classe `Traducteur`
+  (`src/classes/Traducteur.php`). Elle cherche la clé dans la langue choisie et
+  renvoie sa traduction, sinon le texte français. Nous avons relu et commenté le
+  code avant de l'ajouter ;
+- proposer `sprintf` avec `%d` et `%s` pour les textes qui contiennent un nombre
+  ou un mot, par exemple « Pour 4 personne(s) » ou « 30 min » ;
+- traduire les noms des ingrédients et des catégories qui viennent de la base de
+  données, avec les clés `ingredient_<id>` et `categorie_<id>`.
 
 Ce qui a été généré par l'IA a été testé, vérifié et corrigé par le groupe.

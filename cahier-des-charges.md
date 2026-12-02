@@ -111,6 +111,19 @@ Pour les séances 5 à 7, nous l'avons aussi utilisé pour :
 - tester les pages et nous guider pour Git (branches, pull requests) quand on a
   eu des difficultés.
 
+Pour la séance 8 (multilingue), nous l'avons utilisé pour :
+
+- traduire le reste des textes en anglais, après avoir traduit les premiers à la
+  main, pour gagner du temps sur un travail répétitif ;
+- créer la méthode `t()` de la classe `Traducteur`
+  (`src/classes/Traducteur.php`). Elle cherche la clé dans la langue choisie et
+  renvoie sa traduction, sinon le texte français. Nous avons relu et commenté le
+  code avant de l'ajouter ;
+- proposer `sprintf` avec `%d` et `%s` pour les textes qui contiennent un nombre
+  ou un mot, par exemple « Pour 4 personne(s) » ou « 30 min » ;
+- traduire les noms des ingrédients et des catégories qui viennent de la base de
+  données, avec les clés `ingredient_<id>` et `categorie_<id>`.
+
 Ce qui a été généré par l'IA a été testé, vérifié et corrigé par le groupe.
 
 ## Bilan de fin de projet
