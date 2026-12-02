@@ -116,20 +116,21 @@ try {
             <select id="difficulte" name="difficulte">
                 <option value="">-</option>
                 <?php foreach (DIFFICULTES as $idDifficulte => $libelle) { ?>
-                    <option value="<?= $idDifficulte ?>" <?= $difficulte === (string) $idDifficulte ? 'selected' : '' ?>><?= htmlspecialchars($traducteur->t($libelle)) ?></option> <?php } ?>
+                    <option value="<?= $idDifficulte ?>" <?= $difficulte === (string) $idDifficulte ? 'selected' : '' ?>><?= htmlspecialchars($traducteur->t($libelle)) ?></option>
+                <?php } ?>
             </select><br>
 
-            <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2> <!--suggestion de l'IA-->
+            <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2> <?php //suggestion de l'IA ?>
             <?php if ($erreurListe !== null) { ?>
                 <p><?= htmlspecialchars($traducteur->t($erreurListe)) ?></p>
             <?php } ?>
-            <?php for ($i = 0; $i < 3; $i++) { ?> <!--a chaque tour on créé un menu déroulant. Maximum trois ingrédients pour le moment-->
+            <?php for ($i = 0; $i < 3; $i++) { //à chaque tour on crée un menu déroulant. Maximum trois ingrédients pour le moment ?>
                 <select name="id_ingredient[<?= $i ?>]">
                     <option value="">-</option>
                     <?php foreach ($listeIngredients as $ingredient) { ?>
                         <option value="<?= (int) $ingredient->getId() ?>"
                             <?= ($idsIngredients[$i] ?? '') === (string) $ingredient->getId() ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($ingredient->getNom()) ?>
+                            <?= htmlspecialchars($traducteur->t('ingredient_' . $ingredient->getId(), $ingredient->getNom())) ?>
                         </option>
                     <?php } ?>
                 </select>

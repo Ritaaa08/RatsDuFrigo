@@ -31,7 +31,7 @@ if (!array_key_exists($rubrique, $rubriques)) {
         }
     } catch (RuntimeException $e) {
         error_log($e->getMessage());
-        $erreur = "erreur_generique";
+        $erreur = 'erreur_generique';
     }
 }
 ?>

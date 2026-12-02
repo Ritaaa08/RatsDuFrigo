@@ -40,7 +40,7 @@ try {
         <ul>
             <?php foreach ($produits as $produit) { ?>
                 <li>
-                    <?= htmlspecialchars($produit->getNomIngredient()) ?>
+                    <?= htmlspecialchars($traducteur->t('ingredient_' . $produit->getIdIngredient(), $produit->getNomIngredient())) ?>
                     × <?= htmlspecialchars($produit->getQuantite()) ?>
                     — <?= htmlspecialchars($traducteur->t('frigo_a_consommer')) ?> <?= htmlspecialchars(date($traducteur->t('format_date'), strtotime($produit->getDatePeremption()))) ?>
                     (<?= htmlspecialchars($traducteur->t($produit->getUrgence())) ?>)

@@ -44,7 +44,7 @@ $traductions = [
         //recettes.php
         'rubrique_chef' => 'Le livre du chef',
         'rubrique_carnet' => 'Mon carnet',
-        'recettes_vide' => 'Aucune recette pour le moment',
+        'recettes_vide' => 'Aucune recette pour le moment.',
         'recette_creer' => 'Créer une recette',
         'recette_duree' => '%d min',
         'difficulte_facile' => 'Facile',
@@ -54,7 +54,7 @@ $traductions = [
         'erreur_rubrique' => 'Cette rubrique n\'existe pas.',
         'erreur_generique' => 'Une erreur est survenue. Réessayez plus tard.',
 
-        //src/classes/recette.php
+        //src/classes/Recette.php
         'erreur_recette_titre_obligatoire' => 'Le titre est obligatoire.',
         'erreur_recette_titre_long' => 'Le titre ne peut pas dépasser 50 caractères.',
         'erreur_recette_notes_longues' => 'Les notes ne peuvent pas dépasser 500 caractères.',
@@ -133,7 +133,7 @@ $traductions = [
         //recettes.php
         'rubrique_chef' => "The chef's book",
         'rubrique_carnet' => 'My notebook',
-        'recettes_vide' => 'No recipes yet',
+        'recettes_vide' => 'No recipes yet.',
         'recette_creer' => 'Create a recipe',
         'recette_duree' => '%d min',
         'difficulte_facile' => 'Easy',
@@ -143,7 +143,7 @@ $traductions = [
         'erreur_rubrique' => 'This section does not exist.',
         'erreur_generique' => 'Something went wrong. Please try again later.',
 
-        //src/classes/recette.php
+        //src/classes/Recette.php
         'erreur_recette_titre_obligatoire' => 'The title is required.',
         'erreur_recette_titre_long' => 'The title cannot exceed 50 characters.',
         'erreur_recette_notes_longues' => 'The notes cannot exceed 500 characters.',
@@ -160,7 +160,7 @@ $traductions = [
         //public/recette.php
         'recette_titre_defaut' => 'Recipe',
         'recette_temps' => 'Time: %d min',
-        'recette_pour' => 'For %d people',
+        'recette_pour' => 'For %d person(s)',
         'recette_difficulte' => 'Difficulty: %s',
         'recette_voir' => 'View the recipe',
         'recette_ingredients' => 'Ingredients',
@@ -178,5 +178,36 @@ $traductions = [
         'creer_enregistrer' => 'Save',
         'creer_retour' => 'Back to the notebook',
         'erreur_creer_ingredients_indisponible' => 'The ingredient list is unavailable at the moment.',
+
+        //noms des ingrédients et des catégories (la clé contient l'id de la base ; en français, c'est le nom de la base qui s'affiche)
+        'categorie_1' => 'Vegetables',
+        'categorie_2' => 'Fruit',
+        'categorie_3' => 'Dairy and eggs',
+        'categorie_4' => 'Meat and fish',
+        'categorie_5' => 'Drinks',
+        'categorie_6' => 'Groceries',
+        'ingredient_1' => 'Tomato',
+        'ingredient_2' => 'Courgette',
+        'ingredient_3' => 'Aubergine',
+        'ingredient_4' => 'Pepper',
+        'ingredient_5' => 'Onion',
+        'ingredient_6' => 'Lettuce',
+        'ingredient_7' => 'Apple',
+        'ingredient_8' => 'Banana',
+        'ingredient_9' => 'Milk',
+        'ingredient_10' => 'Yoghurt',
+        'ingredient_11' => 'Eggs',
+        'ingredient_12' => 'Gruyère',
+        'ingredient_13' => 'Mozzarella',
+        'ingredient_14' => 'Butter',
+        'ingredient_15' => 'Ham',
+        'ingredient_16' => 'Chicken',
+        'ingredient_17' => 'Orange juice',
+        'ingredient_18' => 'Coconut milk',
+        'ingredient_19' => 'Rice',
+        'ingredient_20' => 'Flour',
+        'ingredient_21' => 'Sugar',
+        'ingredient_22' => 'Salt',
+        'ingredient_23' => 'Olive oil',
     ],
 ];

@@ -19,8 +19,8 @@ class Traducteur {
 
     //1. on vérifie si la clé existe dans la langue choisie : si oui, on renvoie la traduction
     //2. sinon (traduction manquante dans cette langue), on renvoie la traduction de la langue par défaut
-    //3. sinon, on renvoie la clé elle-même (ça permet de voir qu'il manque une traduction)
-    public function t(string $cle): string {
+    //3. sinon, on renvoie le texte par défaut s'il est donné (par exemple le nom venant de la base), sinon la clé elle-même
+    public function t(string $cle, ?string $parDefaut = null): string {
         if (isset($this->traductions[$this->langue][$cle])) {
             return $this->traductions[$this->langue][$cle];
         }
@@ -29,6 +29,6 @@ class Traducteur {
             return $this->traductions[DEFAULT_LANGUAGE][$cle];
         }
 
-        return $cle;
+        return $parDefaut ?? $cle;
     }
 }
