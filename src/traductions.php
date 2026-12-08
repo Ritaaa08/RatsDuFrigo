@@ -2,6 +2,11 @@
 
 $traductions = [
     'fr' => [
+        //src/classes/Utilisateur.php
+        'erreur_utilisateur_nom' => 'Le nom est obligatoire et ne peut pas dépasser 50 caractères.',
+        'erreur_utilisateur_email' => "L'adresse e-mail n'est pas valide (50 caractères au maximum).",
+        'erreur_utilisateur_langue' => "La langue choisie n'existe pas.",
+
         //navigation et pied de page
         'nav_catalogue' => 'Catalogue',
         'nav_frigo' => 'Mon frigo',
@@ -91,6 +96,11 @@ $traductions = [
         'erreur_creer_ingredients_indisponible' => 'La liste des ingrédients est indisponible pour le moment.',
     ],
     'en' => [
+        //src/classes/Utilisateur.php
+        'erreur_utilisateur_nom' => 'The name is required and cannot exceed 50 characters.',
+        'erreur_utilisateur_email' => 'The e-mail address is not valid (50 characters maximum).',
+        'erreur_utilisateur_langue' => 'The selected language does not exist.',
+
         //navigation et pied de page
         'nav_catalogue' => 'Catalogue',
         'nav_frigo' => 'My fridge',

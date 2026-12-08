@@ -12,3 +12,6 @@ const DEFAULT_LANGUAGE = 'fr'; //si rien encore choisi
 //rôles (mêmes id que dans la table roles)
 const ID_ROLE_UTILISATEUR = 1;
 const ID_ROLE_ADMIN = 2;
+
+//langues de la table langues (code => id)
+const ID_LANGUES = ['fr' => 1, 'en' => 2];
