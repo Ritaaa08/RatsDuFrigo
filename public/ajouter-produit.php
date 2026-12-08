@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../src/errors.php';
+require_once __DIR__ . '/../src/session.php';
 require_once __DIR__ . '/../src/langue.php';
 require_once __DIR__ . '/../src/constants.php';
 require_once __DIR__ . '/../src/classes/Database.php';

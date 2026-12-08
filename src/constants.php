@@ -8,3 +8,7 @@ const DIFFICULTES = [1 => 'difficulte_facile', 2 => 'difficulte_moyen', 3 => 'di
 //gestion langue
 const LANGUES_DISPONIBLES = ['fr', 'en'];
 const DEFAULT_LANGUAGE = 'fr'; //si rien encore choisi
+
+//rôles (mêmes id que dans la table roles)
+const ID_ROLE_UTILISATEUR = 1;
+const ID_ROLE_ADMIN = 2;
