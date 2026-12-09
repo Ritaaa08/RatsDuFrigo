@@ -2,6 +2,21 @@
 
 $traductions = [
     'fr' => [
+        //public/profil.php
+        'profil_titre' => 'Mon profil',
+        'profil_role' => 'Rôle : %s',
+        'role_utilisateur' => 'utilisateur·rice',
+        'role_admin' => 'administrateur·rice',
+        'profil_nom' => 'Nom',
+        'profil_email' => 'E-mail',
+        'profil_langue' => 'Langue',
+        'langue_fr' => 'Français',
+        'langue_en' => 'English',
+        'profil_mot_de_passe' => "Nouveau mot de passe (laisser vide pour garder l'actuel)",
+        'profil_confirmation' => 'Confirmer le nouveau mot de passe',
+        'profil_bouton' => 'Enregistrer',
+        'profil_modifie' => 'Votre profil a été mis à jour.',
+
         //public/login.php
         'login_titre' => 'Connexion',
         'login_email' => 'E-mail',
@@ -117,6 +132,21 @@ $traductions = [
         'erreur_creer_ingredients_indisponible' => 'La liste des ingrédients est indisponible pour le moment.',
     ],
     'en' => [
+        //public/profil.php
+        'profil_titre' => 'My profile',
+        'profil_role' => 'Role: %s',
+        'role_utilisateur' => 'user',
+        'role_admin' => 'administrator',
+        'profil_nom' => 'Name',
+        'profil_email' => 'E-mail',
+        'profil_langue' => 'Language',
+        'langue_fr' => 'Français',
+        'langue_en' => 'English',
+        'profil_mot_de_passe' => 'New password (leave empty to keep the current one)',
+        'profil_confirmation' => 'Confirm the new password',
+        'profil_bouton' => 'Save',
+        'profil_modifie' => 'Your profile has been updated.',
+
         //public/login.php
         'login_titre' => 'Log in',
         'login_email' => 'E-mail',
