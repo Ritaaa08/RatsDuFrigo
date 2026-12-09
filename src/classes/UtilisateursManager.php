@@ -5,12 +5,13 @@ require_once __DIR__ . '/Utilisateur.php';
 require_once __DIR__ . '/../interfaces/UtilisateursManagerInterface.php';
 
 class UtilisateursManager extends Manager implements UtilisateursManagerInterface {
-    //vrai si un compte utilise déjà cet e-mail
-    public function emailExiste(string $email): bool {
-        $sql = "SELECT COUNT(*) FROM utilisateurs WHERE email = :email";
+    //vrai si un autre compte utilise déjà cet e-mail ($saufId : le compte à ignorer, par exemple celui qu'on modifie)
+    public function emailExiste(string $email, int $saufId = 0): bool {
+        $sql = "SELECT COUNT(*) FROM utilisateurs WHERE email = :email AND id <> :saufId";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->bindValue(':email', $email);
+        $stmt->bindValue(':saufId', $saufId, PDO::PARAM_INT);
         $stmt->execute();
 
         return $stmt->fetchColumn() > 0;
@@ -63,5 +64,27 @@ class UtilisateursManager extends Manager implements UtilisateursManagerInterfac
         }
 
         return new Utilisateur($ligne['nom'], $ligne['email'], $ligne['id_langue'], $ligne['id_role'], $ligne['id']);
+    }
+
+    //modifie le nom, l'e-mail et la langue (le rôle ne change jamais ici)
+    public function modifierUtilisateur(Utilisateur $utilisateur): void {
+        $sql = "UPDATE utilisateurs SET nom = :nom, email = :email, id_langue = :idLangue WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':nom', $utilisateur->getNom());
+        $stmt->bindValue(':email', $utilisateur->getEmail());
+        $stmt->bindValue(':idLangue', $utilisateur->getIdLangue(), PDO::PARAM_INT);
+        $stmt->bindValue(':id', $utilisateur->getId(), PDO::PARAM_INT);
+        $stmt->execute();
+    }
+
+    //le nouveau mot de passe est haché, comme à l'inscription
+    public function modifierMotDePasse(int $id, string $motDePasse): void {
+        $sql = "UPDATE utilisateurs SET mot_de_passe = :motDePasse WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':motDePasse', password_hash($motDePasse, PASSWORD_DEFAULT));
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
     }
 }
