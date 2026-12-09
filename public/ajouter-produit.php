@@ -8,6 +8,8 @@ require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/IngredientsManager.php';
 require_once __DIR__ . '/../src/classes/ProduitsManager.php';
 
+exigerConnexion();
+
 $titrePage = $traducteur->t('frigo_ajouter');
 $erreurs = [];
 $ingredients = [];
@@ -49,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && count($erreurs) === 0) {
 
     if (count($erreurs) === 0) {
         try {
-            $produitsManager->ajouterProduit($produit, ID_UTILISATEUR_DEMO);
+            $produitsManager->ajouterProduit($produit, $_SESSION['id_utilisateur']); //ajoute le produit dans le frigo de la personne connectée
             header('Location: frigo.php');
             exit;
         } catch (Exception $e) {

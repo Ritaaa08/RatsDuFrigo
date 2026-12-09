@@ -8,13 +8,15 @@ require_once __DIR__ . '/../src/constants.php';
 require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/ProduitsManager.php';
 
+exigerConnexion();
+
 $titrePage = $traducteur->t('nav_frigo');
 $erreur = null;
 $produits = [];
 
 try {
     $produitsManager = new ProduitsManager(new Database());
-    $produits = $produitsManager->getProduits(ID_UTILISATEUR_DEMO);
+    $produits = $produitsManager->getProduits($_SESSION['id_utilisateur']); //produits de la personne connectée
 } catch (Exception $e) {
     error_log($e->getMessage());
     $erreur = $traducteur->t('frigo_indisponible');

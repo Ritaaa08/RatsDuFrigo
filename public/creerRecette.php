@@ -7,6 +7,8 @@ require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/RecettesManager.php';
 require_once __DIR__ . '/../src/classes/IngredientsManager.php';
 
+exigerConnexion();
+
 $erreurs = [];
 $titrePage = $traducteur->t('recette_creer'); //titre de l'onglet, utilisé par head.php
 
@@ -54,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         //création de recette
-        $recette = new Recette($titre, ID_UTILISATEUR_DEMO, $notesBdd, $lienBdd, $tempsBdd, $personnesBdd, $difficulteBdd);
+        $recette = new Recette($titre, $_SESSION['id_utilisateur'], $notesBdd, $lienBdd, $tempsBdd, $personnesBdd, $difficulteBdd); //crée une recette qui appartient à la personne connectée
         $recette->setIngredients($ingredients);
 
         //enregistrement de la recette
@@ -121,11 +123,13 @@ try {
                 <?php } ?>
             </select><br>
 
-            <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2> <?php //suggestion de l'IA ?>
+            <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2> <?php //suggestion de l'IA 
+                                                                                    ?>
             <?php if ($erreurListe !== null) { ?>
                 <p><?= htmlspecialchars($traducteur->t($erreurListe)) ?></p>
             <?php } ?>
-            <?php for ($i = 0; $i < 3; $i++) { //à chaque tour on crée un menu déroulant. Maximum trois ingrédients pour le moment ?>
+            <?php for ($i = 0; $i < 3; $i++) { //à chaque tour on crée un menu déroulant. Maximum trois ingrédients pour le moment 
+            ?>
                 <select name="id_ingredient[<?= $i ?>]">
                     <option value="">-</option>
                     <?php foreach ($listeIngredients as $ingredient) { ?>

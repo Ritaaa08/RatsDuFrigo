@@ -6,6 +6,8 @@ require_once __DIR__ . '/../src/constants.php';
 require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/RecettesManager.php';
 
+exigerConnexion();
+
 $rubriques = [
     'chef'   => 'rubrique_chef',
     'carnet' => 'rubrique_carnet',
@@ -28,7 +30,7 @@ if (!array_key_exists($rubrique, $rubriques)) {
         if ($rubrique === 'chef') {
             $recettes = $manager->getRecettesDuChef();
         } else {
-            $recettes = $manager->getRecettesDuCarnet(ID_UTILISATEUR_DEMO);
+            $recettes = $manager->getRecettesDuCarnet($_SESSION['id_utilisateur']); //carnet de la personne connectée
         }
     } catch (RuntimeException $e) {
         error_log($e->getMessage());

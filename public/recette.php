@@ -6,6 +6,8 @@ require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/RecettesManager.php';
 require_once __DIR__ . '/../src/constants.php';
 
+exigerConnexion();
+
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 $erreur = null;
@@ -21,7 +23,7 @@ if ($id === null || $id === false) {
         //recette introuvable, ou carnet d'un autre utilisateur : même message pour ne rien révéler
         if (
             $recette === null
-            || (!$recette->getRecetteDeBase() && $recette->getIdUtilisateur() !== ID_UTILISATEUR_DEMO)
+            || (!$recette->getRecetteDeBase() && $recette->getIdUtilisateur() !== $_SESSION['id_utilisateur'])
         ) {
             $erreur = 'recette_introuvable';
         }
