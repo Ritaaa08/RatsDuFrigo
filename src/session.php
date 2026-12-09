@@ -35,3 +35,12 @@ function connecter(int $idUtilisateur, int $idRole, string $nom): void {
     $_SESSION['id_role'] = $idRole;
     $_SESSION['nom'] = $nom;
 }
+
+//en haut d'une page réservée à l'admin : sinon, accès refusé
+function exigerAdmin(): void {
+    exigerConnexion();
+    if (!estAdmin()) {
+        header('Location: 403.php');
+        exit;
+    }
+}
