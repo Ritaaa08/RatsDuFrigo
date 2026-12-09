@@ -50,8 +50,8 @@ comme mascotte. C'est un clin d'œil au film _Ratatouille_.
     recette trouvée sur Internet
   - Indiquer les ingrédients principaux de chaque recette
   - Recherche dans la liste via des filtres
-  - Recettes de base publiées par l'administration, consultables avec ou sans
-    compte/inscription.
+  - Recettes de base publiées par l'administration, consultables par toute
+    personne connectée.
 
 - **Associations entre frigo et recettes**
   - Suggestion de repas en fonction du contenu du frigo, en priorité ceux qui
