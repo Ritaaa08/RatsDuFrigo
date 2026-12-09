@@ -12,7 +12,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array($langueChoisie, LANGUES_DI
         'expires' => time() + 30 * 24 * 60 * 60,
         'path' => '/',
         'httponly' => true,
-        'samesite' => 'Lax',
     ]);
     header('Location: ' . $_SERVER['REQUEST_URI']);
     exit;

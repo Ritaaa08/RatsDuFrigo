@@ -10,7 +10,7 @@ $traductions = [
         'compte_confirmation' => 'Confirmer le mot de passe',
         'compte_bouton' => 'Créer mon compte',
         'compte_deja_inscrit' => 'Déjà un compte ? Se connecter',
-        'erreur_mot_de_passe' => 'Le mot de passe doit contenir entre 8 et 72 caractères.',
+        'erreur_mot_de_passe' => 'Le mot de passe doit contenir au moins 8 caractères.',
         'erreur_mot_de_passe_confirmation' => 'Les deux mots de passe ne sont pas identiques.',
         'erreur_email_pris' => 'Un compte existe déjà avec cette adresse e-mail.',
 
@@ -116,7 +116,7 @@ $traductions = [
         'compte_confirmation' => 'Confirm the password',
         'compte_bouton' => 'Create my account',
         'compte_deja_inscrit' => 'Already have an account? Log in',
-        'erreur_mot_de_passe' => 'The password must contain between 8 and 72 characters.',
+        'erreur_mot_de_passe' => 'The password must contain at least 8 characters.',
         'erreur_mot_de_passe_confirmation' => 'The two passwords do not match.',
         'erreur_email_pris' => 'An account already exists with this e-mail address.',
 

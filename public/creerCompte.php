@@ -34,8 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreurs = $e->getErreurs();
     }
 
-    //au moins 8 caractères ; au plus 72 octets (au-delà, password_hash ignore la fin) ; pas de caractère nul (password_hash le refuse)
-    if (mb_strlen($motDePasse) < 8 || strlen($motDePasse) > 72 || str_contains($motDePasse, "\0")) {
+    //le mot de passe doit avoir au moins 8 caractères (comme dans l'exemple du cours)
+    if (mb_strlen($motDePasse) < 8) {
         $erreurs[] = 'erreur_mot_de_passe';
     }
 
@@ -88,10 +88,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="email" id="email" name="email" maxlength="50" required value="<?= htmlspecialchars($email) ?>"><br>
 
             <label for="mot_de_passe"><?= htmlspecialchars($traducteur->t('compte_mot_de_passe')) ?></label><br>
-            <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="8" maxlength="72" required autocomplete="new-password"><br>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="8" required autocomplete="new-password"><br>
 
             <label for="confirmation"><?= htmlspecialchars($traducteur->t('compte_confirmation')) ?></label><br>
-            <input type="password" id="confirmation" name="confirmation" minlength="8" maxlength="72" required autocomplete="new-password"><br>
+            <input type="password" id="confirmation" name="confirmation" minlength="8" required autocomplete="new-password"><br>
 
             <button type="submit"><?= htmlspecialchars($traducteur->t('compte_bouton')) ?></button>
         </form>
