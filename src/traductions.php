@@ -2,6 +2,15 @@
 
 $traductions = [
     'fr' => [
+        //public/login.php
+        'login_titre' => 'Connexion',
+        'login_email' => 'E-mail',
+        'login_mot_de_passe' => 'Mot de passe',
+        'login_bouton' => 'Se connecter',
+        'login_pas_de_compte' => 'Pas encore de compte ? Créer un compte',
+        'erreur_champs_obligatoires' => 'Tous les champs sont obligatoires.',
+        'erreur_login' => 'E-mail ou mot de passe incorrect.',
+
         //public/creerCompte.php
         'compte_titre' => 'Créer un compte',
         'compte_nom' => 'Nom',
@@ -108,6 +117,15 @@ $traductions = [
         'erreur_creer_ingredients_indisponible' => 'La liste des ingrédients est indisponible pour le moment.',
     ],
     'en' => [
+        //public/login.php
+        'login_titre' => 'Log in',
+        'login_email' => 'E-mail',
+        'login_mot_de_passe' => 'Password',
+        'login_bouton' => 'Log in',
+        'login_pas_de_compte' => 'No account yet? Create one',
+        'erreur_champs_obligatoires' => 'All fields are required.',
+        'erreur_login' => 'Incorrect e-mail or password.',
+
         //public/creerCompte.php
         'compte_titre' => 'Create an account',
         'compte_nom' => 'Name',

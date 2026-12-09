@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $id = $utilisateursManager->ajouterUtilisateur($utilisateur, $motDePasse);
                 //le compte est créé : on connecte directement la personne
-                connecter($id, ID_ROLE_UTILISATEUR);
+                connecter($id, ID_ROLE_UTILISATEUR, $utilisateur->getNom());
                 header('Location: index.php');
                 exit;
             }

@@ -29,8 +29,9 @@ function exigerConnexion(): void {
     }
 }
 
-//connecte la personne : on range son id et son rôle dans la session
-function connecter(int $idUtilisateur, int $idRole): void {
+//connecte la personne : on range son id, son rôle et son nom dans la session
+function connecter(int $idUtilisateur, int $idRole, string $nom): void {
     $_SESSION['id_utilisateur'] = $idUtilisateur;
     $_SESSION['id_role'] = $idRole;
+    $_SESSION['nom'] = $nom;
 }
