@@ -6,6 +6,8 @@ require_once __DIR__ . '/../src/langue.php';
 require_once __DIR__ . '/../src/classes/Database.php';
 require_once __DIR__ . '/../src/classes/IngredientsManager.php';
 
+exigerConnexion();
+
 $titrePage = $traducteur->t('catalogue_titre');
 $erreur = null;
 $ingredients = [];
