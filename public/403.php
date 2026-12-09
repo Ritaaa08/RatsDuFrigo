@@ -3,6 +3,9 @@ require_once __DIR__ . '/../src/errors.php';
 require_once __DIR__ . '/../src/session.php';
 require_once __DIR__ . '/../src/langue.php';
 
+//comme dans l'exemple du cours : il faut d'abord être connecté
+exigerConnexion();
+
 http_response_code(403);
 
 $titrePage = $traducteur->t('acces_refuse_titre');

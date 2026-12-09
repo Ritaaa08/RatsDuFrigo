@@ -123,13 +123,11 @@ try {
                 <?php } ?>
             </select><br>
 
-            <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2> <?php //suggestion de l'IA 
-                                                                                    ?>
+            <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2> <?php /* suggestion de l'IA */ ?>
             <?php if ($erreurListe !== null) { ?>
                 <p><?= htmlspecialchars($traducteur->t($erreurListe)) ?></p>
             <?php } ?>
-            <?php for ($i = 0; $i < 3; $i++) { //à chaque tour on crée un menu déroulant. Maximum trois ingrédients pour le moment 
-            ?>
+            <?php for ($i = 0; $i < 3; $i++) { /* à chaque tour on crée un menu déroulant. Maximum trois ingrédients pour le moment */ ?>
                 <select name="id_ingredient[<?= $i ?>]">
                     <option value="">-</option>
                     <?php foreach ($listeIngredients as $ingredient) { ?>
