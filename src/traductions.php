@@ -48,7 +48,10 @@ $traductions = [
         'nav_frigo' => 'Mon frigo',
         'nav_recettes' => 'Recettes',
         'nav_profil' => 'Profil',
+        'nav_connexion' => 'Connexion',
         'nav_deconnexion' => 'Se déconnecter',
+        'nav_inscription' => 'Créer un compte',
+        'nav_admin' => 'Administration',
         'footer' => 'Rats du Frigo · Margarita Demakova et Marie Lagniaz · HEIG-VD ProgServ2',
 
         //catalogue
@@ -132,6 +135,11 @@ $traductions = [
         'creer_enregistrer' => 'Enregistrer',
         'creer_retour' => 'Retour au carnet',
         'erreur_creer_ingredients_indisponible' => 'La liste des ingrédients est indisponible pour le moment.',
+
+        //accès refusé et administration
+        'acces_refuse_titre' => 'Accès refusé',
+        'acces_refuse_texte' => "Vous n'avez pas le droit d'accéder à cette page.",
+        'acces_refuse_retour' => "Retour à l'accueil",
     ],
     'en' => [
         //public/profil.php
@@ -180,7 +188,10 @@ $traductions = [
         'nav_frigo' => 'My fridge',
         'nav_recettes' => 'Recipes',
         'nav_profil' => 'Profile',
+        'nav_connexion' => 'Log in',
         'nav_deconnexion' => 'Log out',
+        'nav_inscription' => 'Sign up',
+        'nav_admin' => 'Administration',
         'footer' => 'Rats du Frigo · Margarita Demakova and Marie Lagniaz · HEIG-VD ProgServ2',
 
         //catalogue
@@ -295,5 +306,10 @@ $traductions = [
         'ingredient_21' => 'Sugar',
         'ingredient_22' => 'Salt',
         'ingredient_23' => 'Olive oil',
+
+        //accès refusé et administration
+        'acces_refuse_titre' => 'Access denied',
+        'acces_refuse_texte' => 'You are not allowed to access this page.',
+        'acces_refuse_retour' => 'Back to home',
     ],
 ];
