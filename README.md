@@ -25,9 +25,9 @@ Le détail du projet se trouve dans le
   personnelles). On peut voir, créer et supprimer une recette.
 - **Multilingue** : le site s'affiche en français ou en anglais, avec les
   boutons FR / EN du menu.
-
-La connexion n'est pas encore faite : l'application utilise pour l'instant un
-utilisateur de démonstration (id 2).
+- **Comptes** : inscription, connexion, déconnexion et profil (nom, e-mail, mot
+  de passe, langue). Il faut être connecté pour utiliser le site, et chacun ne
+  voit que son frigo et son carnet.
 
 ## Structure du projet
 
@@ -78,7 +78,7 @@ utilisateur de démonstration (id 2).
   français, sinon la clé elle-même (ce qui montre qu'une traduction manque).
 - **Changement de langue** (`src/langue.php`) : les boutons FR / EN envoient un
   formulaire (POST). La langue est vérifiée, le cookie est créé avec
-  `setcookie()` avant tout affichage (avec `HttpOnly` et `SameSite`), puis la
+  `setcookie()` avant tout affichage (avec `HttpOnly`), puis la
   même page est rechargée.
 - **Classes** : `Produit` et `Recette` renvoient des clés de traduction au lieu
   de phrases, et c'est la page qui les traduit. Une classe n'a pas besoin de
@@ -118,10 +118,10 @@ Limites et cas particuliers :
 
 Limites connues :
 
-- Il n'y a pas de protection contre les attaques CSRF.
-- Il n'y a pas encore de connexion. La séparation entre utilisateurs est déjà
-  présente dans les requêtes SQL, mais elle ne pourra être testée qu'avec la
-  connexion.
+- Il n'y a pas de protection contre les attaques CSRF (pas d'option `SameSite`
+  sur les cookies).
+- L'identifiant de session ne change pas à la connexion (`session_regenerate_id`
+  n'est pas vu dans le cours).
 
 ## Utilisation de l'IA
 
