@@ -2,12 +2,11 @@
 
 require_once __DIR__ . '/constants.php';
 
-//le cookie de session (PHPSESSID) ne peut pas être lu par JavaScript (httponly) et n'est pas envoyé depuis un autre site (samesite)
+//le cookie de session (PHPSESSID) ne peut pas être lu par JavaScript (httponly)
 //en ligne, le site est en HTTPS : le cookie ne voyage alors que par une connexion sécurisée (secure)
 session_set_cookie_params([
     'path' => '/',
     'httponly' => true,
-    'samesite' => 'Lax',
     'secure' => !empty($_SERVER['HTTPS']),
 ]);
 session_start();
@@ -28,4 +27,10 @@ function exigerConnexion(): void {
         header('Location: login.php');
         exit;
     }
+}
+
+//connecte la personne : on range son id et son rôle dans la session
+function connecter(int $idUtilisateur, int $idRole): void {
+    $_SESSION['id_utilisateur'] = $idUtilisateur;
+    $_SESSION['id_role'] = $idRole;
 }
