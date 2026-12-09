@@ -47,6 +47,8 @@ $traductions = [
         'nav_catalogue' => 'Catalogue',
         'nav_frigo' => 'Mon frigo',
         'nav_recettes' => 'Recettes',
+        'nav_profil' => 'Profil',
+        'nav_deconnexion' => 'Se déconnecter',
         'footer' => 'Rats du Frigo · Margarita Demakova et Marie Lagniaz · HEIG-VD ProgServ2',
 
         //catalogue
@@ -177,6 +179,8 @@ $traductions = [
         'nav_catalogue' => 'Catalogue',
         'nav_frigo' => 'My fridge',
         'nav_recettes' => 'Recipes',
+        'nav_profil' => 'Profile',
+        'nav_deconnexion' => 'Log out',
         'footer' => 'Rats du Frigo · Margarita Demakova and Marie Lagniaz · HEIG-VD ProgServ2',
 
         //catalogue
