@@ -141,6 +141,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && count($erreurs) === 0) {
 
             <button type="submit"><?= htmlspecialchars($traducteur->t('profil_bouton')) ?></button>
         </form>
+
+        <form action="logout.php" method="POST">
+            <button type="submit"><?= htmlspecialchars($traducteur->t('nav_deconnexion')) ?></button>
+        </form>
     </main>
 
     <?php require __DIR__ . '/../components/footer.php'; ?>
