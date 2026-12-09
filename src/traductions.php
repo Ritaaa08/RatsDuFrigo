@@ -2,6 +2,14 @@
 
 $traductions = [
     'fr' => [
+        //public/admin.php
+        'admin_titre' => 'Administration',
+        'admin_texte' => 'Cette page est réservée aux administrateur·rices.',
+        'admin_id' => 'Id',
+        'admin_nom' => 'Nom',
+        'admin_email' => 'E-mail',
+        'admin_role' => 'Rôle',
+
         //public/profil.php
         'profil_titre' => 'Mon profil',
         'profil_role' => 'Rôle : %s',
@@ -142,6 +150,14 @@ $traductions = [
         'acces_refuse_retour' => "Retour à l'accueil",
     ],
     'en' => [
+        //public/admin.php
+        'admin_titre' => 'Administration',
+        'admin_texte' => 'This page is for administrators only.',
+        'admin_id' => 'Id',
+        'admin_nom' => 'Name',
+        'admin_email' => 'E-mail',
+        'admin_role' => 'Role',
+
         //public/profil.php
         'profil_titre' => 'My profile',
         'profil_role' => 'Role: %s',

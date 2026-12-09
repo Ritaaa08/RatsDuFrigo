@@ -8,4 +8,5 @@ interface UtilisateursManagerInterface {
     public function getUtilisateur(int $id): ?Utilisateur;
     public function modifierUtilisateur(Utilisateur $utilisateur): void;
     public function modifierMotDePasse(int $id, string $motDePasse): void;
+    public function getUtilisateurs(): array;
 }

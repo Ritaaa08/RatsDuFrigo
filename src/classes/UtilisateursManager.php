@@ -87,4 +87,19 @@ class UtilisateursManager extends Manager implements UtilisateursManagerInterfac
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
     }
+
+    //liste de tous les comptes, pour la page admin (sans les mots de passe)
+    public function getUtilisateurs(): array {
+        $sql = "SELECT id, nom, email, id_role, id_langue FROM utilisateurs ORDER BY id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+        $utilisateurs = [];
+
+        foreach ($stmt->fetchAll() as $ligne) {
+            $utilisateurs[] = new Utilisateur($ligne['nom'], $ligne['email'], $ligne['id_langue'], $ligne['id_role'], $ligne['id']);
+        }
+
+        return $utilisateurs;
+    }
 }
