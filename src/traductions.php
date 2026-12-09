@@ -2,6 +2,18 @@
 
 $traductions = [
     'fr' => [
+        //public/creerCompte.php
+        'compte_titre' => 'Créer un compte',
+        'compte_nom' => 'Nom',
+        'compte_email' => 'E-mail',
+        'compte_mot_de_passe' => 'Mot de passe (8 caractères minimum)',
+        'compte_confirmation' => 'Confirmer le mot de passe',
+        'compte_bouton' => 'Créer mon compte',
+        'compte_deja_inscrit' => 'Déjà un compte ? Se connecter',
+        'erreur_mot_de_passe' => 'Le mot de passe doit contenir entre 8 et 72 caractères.',
+        'erreur_mot_de_passe_confirmation' => 'Les deux mots de passe ne sont pas identiques.',
+        'erreur_email_pris' => 'Un compte existe déjà avec cette adresse e-mail.',
+
         //src/classes/Utilisateur.php
         'erreur_utilisateur_nom' => 'Le nom est obligatoire et ne peut pas dépasser 50 caractères.',
         'erreur_utilisateur_email' => "L'adresse e-mail n'est pas valide (50 caractères au maximum).",
@@ -96,6 +108,18 @@ $traductions = [
         'erreur_creer_ingredients_indisponible' => 'La liste des ingrédients est indisponible pour le moment.',
     ],
     'en' => [
+        //public/creerCompte.php
+        'compte_titre' => 'Create an account',
+        'compte_nom' => 'Name',
+        'compte_email' => 'E-mail',
+        'compte_mot_de_passe' => 'Password (at least 8 characters)',
+        'compte_confirmation' => 'Confirm the password',
+        'compte_bouton' => 'Create my account',
+        'compte_deja_inscrit' => 'Already have an account? Log in',
+        'erreur_mot_de_passe' => 'The password must contain between 8 and 72 characters.',
+        'erreur_mot_de_passe_confirmation' => 'The two passwords do not match.',
+        'erreur_email_pris' => 'An account already exists with this e-mail address.',
+
         //src/classes/Utilisateur.php
         'erreur_utilisateur_nom' => 'The name is required and cannot exceed 50 characters.',
         'erreur_utilisateur_email' => 'The e-mail address is not valid (50 characters maximum).',

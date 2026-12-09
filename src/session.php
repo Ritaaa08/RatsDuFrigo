@@ -29,3 +29,10 @@ function exigerConnexion(): void {
         exit;
     }
 }
+
+//connecte la personne : on change d'abord la clé de la session, puis on y range son id et son rôle
+function connecter(int $idUtilisateur, int $idRole): void {
+    session_regenerate_id(true);
+    $_SESSION['id_utilisateur'] = $idUtilisateur;
+    $_SESSION['id_role'] = $idRole;
+}
