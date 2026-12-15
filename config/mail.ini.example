@@ -1,0 +1,18 @@
+; Développement : Mailpit (http://localhost:8025)
+
+host = "mailpit"
+port = 1025
+authentication = false
+username = ""
+password = ""
+from_email = "no-reply@mailpit.localhost"
+from_name = "Rats du Frigo"
+
+; --- Production : Infomaniak (à mettre dans le mail.ini du serveur) ---
+; host = "mail.infomaniak.com"
+; port = 465
+; authentication = true
+; username = "<adresse d'expédition>"
+; password = "<mot de passe>"
+; from_email = "<adresse d'expédition>"
+; from_name = "Rats du Frigo"
