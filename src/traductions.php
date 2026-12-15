@@ -2,6 +2,27 @@
 
 $traductions = [
     'fr' => [
+        //e-mail « la critique de ton frigo » (src/classes/CritiqueFrigo.php)
+        //les lignes de produits réutilisent les clés du frigo (frigo_a_consommer, format_date, urgence_*)
+        'mail_critique_sujet' => 'La critique de ton frigo : il a des choses à te dire',
+        'mail_critique_bonjour' => 'Salut %s,',
+        'mail_critique_intro' => "Ici ton frigo. J'ai fait le tour de mes étagères et, franchement, il faut qu'on parle.",
+        'mail_critique_produits_titre' => "Ils n'attendent plus que toi (mais plus pour longtemps)",
+        'mail_critique_aucun_produit' => "Rien ne presse, tout est encore frais. Je n'ai rien à te reprocher… pour cette fois !",
+        'mail_critique_recettes_titre' => 'De quoi les sauver (et te régaler)',
+        'mail_critique_recette' => '%s : sauve %d produit(s) de mes étagères, il te manque juste %d ingrédient(s)',
+        'mail_critique_aucune_recette' => "Je n'ai trouvé aucune recette avec ce que j'ai à l'intérieur. Un petit tour au marché ?",
+        'mail_critique_fin' => 'Allez, à tes casseroles !',
+        'mail_critique_signature' => 'Ton frigo (et les Rats du Frigo)',
+
+        //bouton d'envoi dans public/frigo.php
+        'frigo_mail_bouton' => 'Recevoir la critique de mon frigo par e-mail',
+        'frigo_mail_envoye' => "C'est envoyé ! Ton frigo t'a écrit à %s.",
+
+        //erreurs d'envoi (renvoyées par src/classes/Mailer.php)
+        'erreur_mail_config' => "Ton frigo est en pause : l'envoi d'e-mails n'est pas disponible pour le moment.",
+        'erreur_mail_envoi' => "Oups, la lettre de ton frigo s'est perdue en route. Réessaie plus tard.",
+
         //public/admin.php
         'admin_titre' => 'Administration',
         'admin_texte' => 'Cette page est réservée aux administrateur·rices.',
@@ -150,6 +171,27 @@ $traductions = [
         'acces_refuse_retour' => "Retour à l'accueil",
     ],
     'en' => [
+        //e-mail « la critique de ton frigo » (src/classes/CritiqueFrigo.php)
+        //les lignes de produits réutilisent les clés du frigo (frigo_a_consommer, format_date, urgence_*)
+        'mail_critique_sujet' => 'Your fridge review: it has a few things to say',
+        'mail_critique_bonjour' => 'Hi %s,',
+        'mail_critique_intro' => "Your fridge here. I've checked all my shelves and, honestly, we need to talk.",
+        'mail_critique_produits_titre' => 'Waiting for you (but not for long)',
+        'mail_critique_aucun_produit' => 'No rush, everything is still fresh. Nothing to complain about… this time!',
+        'mail_critique_recettes_titre' => 'How to save them (and treat yourself)',
+        'mail_critique_recette' => '%s: saves %d product(s) from my shelves, you only need %d more ingredient(s)',
+        'mail_critique_aucune_recette' => "I couldn't find a single recipe with what I've got inside. Time for a trip to the market?",
+        'mail_critique_fin' => 'Now go grab your pans!',
+        'mail_critique_signature' => 'Your fridge (and the Rats du Frigo)',
+
+        //bouton d'envoi dans public/frigo.php
+        'frigo_mail_bouton' => 'Get my fridge review by e-mail',
+        'frigo_mail_envoye' => 'Sent! Your fridge has written to %s.',
+
+        //erreurs d'envoi (renvoyées par src/classes/Mailer.php)
+        'erreur_mail_config' => 'Your fridge lost its pen: sending e-mails is not available at the moment.',
+        'erreur_mail_envoi' => "Oops, your fridge's letter got lost on the way. Please try again later.",
+
         //public/admin.php
         'admin_titre' => 'Administration',
         'admin_texte' => 'This page is for administrators only.',
