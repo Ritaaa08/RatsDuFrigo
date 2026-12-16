@@ -86,7 +86,7 @@ $traductions = [
         'footer' => 'Rats du Frigo · Margarita Demakova et Marie Lagniaz · HEIG-VD ProgServ2',
 
         //page d'accueil (public/index.php)
-        'accueil_titre' => 'Bienvenue chez les Rats du Frigo 🐀',
+        'accueil_titre' => 'Bienvenue chez les Rats du Frigo',
         'accueil_texte' => "Ton frigo cache des trésors (et quelques yaourts oubliés). Dis-nous ce que tu as, on te dit quoi cuisiner avant que ça périme.",
 
         //frigo
@@ -257,7 +257,7 @@ $traductions = [
         'footer' => 'Rats du Frigo · Margarita Demakova and Marie Lagniaz · HEIG-VD ProgServ2',
 
         //page d'accueil (public/index.php)
-        'accueil_titre' => 'Welcome to Rats du Frigo ',
+        'accueil_titre' => 'Welcome to Rats du Frigo',
         'accueil_texte' => "Your fridge is full of treasures (and a few forgotten yogurts). Tell us what you have, we'll tell you what to cook before it goes off.",
 
         //frigo
