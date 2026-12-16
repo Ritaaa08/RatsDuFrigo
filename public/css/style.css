@@ -1,0 +1,768 @@
+/* Rats du Frigo : styles d'après la maquette Figma (issue #70, fait par l'IA)
+   - base : brun et orange de la maquette, fond crème, nappe vichy en bas de page
+   - chaque rubrique a sa couleur : Frigo orange, Carnet rouge tomate, Livre du chef miel doré
+   - pages pensées d'abord pour le téléphone (comme la maquette), puis élargies pour l'ordinateur */
+
+/* ---------- couleurs et polices ---------- */
+:root {
+    --brun: #4C3C33;
+    --texte: #443B36;
+    --creme: #FFE9CC;
+    --creme-clair: #FFF5DC;
+    --carte: #F9F6EF;
+    --blanc: #FFFFFF;
+    --orange: #F96729;
+    --orange-texte: #C2501C;
+    /* orange un peu plus foncé pour les petits textes, sinon illisible sur fond clair */
+    --tomate: #C8372D;
+    --miel: #EFAE1E;
+    --rouge-urgent: #E00000;
+    --jaune-bientot: #FFC038;
+    --ombre: 0 4px 4px rgba(0, 0, 0, 0.25);
+    /* ombre de la maquette */
+    --titre: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+    --corps: "Poppins", Arial, sans-serif;
+
+    /* couleur de la page : orange par défaut, changée par la classe du <body> */
+    --accent: var(--orange);
+    --sur-accent: var(--creme-clair);
+    --vichy: rgba(249, 103, 41, 0.6);
+    --hauteur-onglets: 84px;
+}
+
+.page-carnet {
+    --accent: var(--tomate);
+    --vichy: rgba(200, 55, 45, 0.6);
+}
+
+.page-chef {
+    --accent: var(--miel);
+    --sur-accent: var(--brun);
+    /* sur le jaune, le texte crème ne se lit pas : on passe en brun */
+    --vichy: rgba(239, 174, 30, 0.6);
+}
+
+/* ---------- page ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--corps);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texte);
+    overflow-x: clip;
+    /* la nappe vichy : des bandes verticales et horizontales qui se croisent, en bas de la page */
+    background-color: var(--creme);
+    background-image:
+        repeating-linear-gradient(90deg, var(--vichy) 0 45px, transparent 45px 90px),
+        repeating-linear-gradient(0deg, var(--vichy) 0 45px, transparent 45px 90px);
+    background-size: 100% 330px;
+    background-position: 40px bottom, left bottom;
+    background-repeat: no-repeat;
+}
+
+/* sur téléphone, on laisse la place à la barre d'onglets fixée en bas */
+body:has(.onglets) {
+    padding-bottom: var(--hauteur-onglets);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 32px;
+}
+
+/* les pages de formulaire restent étroites, plus agréables à remplir */
+main:has(> form),
+.page-carnet main:has(> .ingredients),
+.page-chef main:has(> .ingredients) {
+    max-width: 600px;
+}
+
+p {
+    margin: 0 0 12px;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--brun);
+    outline-offset: 2px;
+}
+
+/* ---------- titres ---------- */
+h1,
+h2 {
+    font-family: var(--titre);
+    font-weight: 600;
+    color: var(--brun);
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    margin: 24px 0 20px;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 24px 0 10px;
+}
+
+/* grand bandeau coloré en haut des listes (Mon frigo, Mon carnet, Livre du chef, Catalogue)
+   plus tard, les illustrations de Marie pourront aller en image de fond ici */
+h1.bandeau {
+    order: -2;
+    margin: 0 calc(50% - 50vw) 24px;
+    padding: 56px 20px;
+    text-align: center;
+    font-size: clamp(40px, 12vw, 56px);
+    color: var(--sur-accent);
+    background-color: var(--accent);
+}
+
+/* ---------- barre du haut ---------- */
+.entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 14px 20px;
+    background-color: var(--brun);
+    color: var(--creme-clair);
+}
+
+.logo {
+    margin-right: auto;
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 24px;
+    text-decoration: none;
+    color: var(--creme-clair);
+}
+
+.langues {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+}
+
+.langues button {
+    padding: 4px 10px;
+    border: 1.5px solid var(--creme-clair);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--creme-clair);
+    font-family: var(--corps);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* la langue affichée est en plein */
+html[lang="fr"] .langues button[value="fr"],
+html[lang="en"] .langues button[value="en"] {
+    background-color: var(--creme-clair);
+    color: var(--brun);
+}
+
+.compte {
+    display: flex;
+    gap: 8px;
+}
+
+.compte a {
+    padding: 6px 14px;
+    border-radius: 30px;
+    border: 1.5px solid var(--creme-clair);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--creme-clair);
+}
+
+.compte .lien-profil {
+    background-color: var(--creme-clair);
+    color: var(--brun);
+}
+
+.entete :focus-visible,
+.onglets :focus-visible {
+    outline-color: var(--creme-clair);
+}
+
+/* ---------- onglets Frigo / Carnet / Livre du chef ---------- */
+/* téléphone : barre fixée en bas, comme sur la maquette */
+.onglets {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: var(--hauteur-onglets);
+    padding: 0 6px;
+    background-color: var(--brun);
+}
+
+.onglets a {
+    padding: 12px 12px 16px;
+    border-radius: 17px 17px 0 0;
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: clamp(14px, 4.3vw, 19px);
+    text-align: center;
+    text-decoration: none;
+    color: var(--creme-clair);
+}
+
+/* l'onglet de la page affichée prend la couleur de la page */
+.page-frigo .onglet-frigo,
+.page-carnet .onglet-carnet,
+.page-chef .onglet-chef {
+    background-color: var(--accent);
+    color: var(--sur-accent);
+}
+
+/* ---------- boutons ---------- */
+button,
+.bouton {
+    font-family: var(--corps);
+    cursor: pointer;
+}
+
+main form button[type="submit"],
+.bouton {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 24px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--orange);
+    box-shadow: var(--ombre);
+    color: var(--blanc);
+    font-weight: 700;
+    font-size: 20px;
+    text-align: center;
+    text-decoration: none;
+}
+
+main form button[type="submit"]:hover,
+.bouton:hover {
+    background-color: #EC5A1C;
+}
+
+main form button[type="submit"]:active,
+.bouton:active,
+.bouton-plus:active {
+    transform: scale(0.97);
+}
+
+/* bouton secondaire : se déconnecter */
+main form[action="logout.php"] button[type="submit"] {
+    background-color: var(--blanc);
+    color: var(--orange-texte);
+}
+
+/* bouton rond « + » : au-dessus des onglets sur téléphone */
+p:has(> .bouton-plus) {
+    margin: 0;
+}
+
+.bouton-plus {
+    position: fixed;
+    left: 50%;
+    bottom: 44px;
+    z-index: 11;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-left: -40px;
+    border-radius: 50%;
+    background-color: var(--orange);
+    box-shadow: var(--ombre);
+    text-decoration: none;
+    color: var(--creme-clair);
+    /* le texte du lien reste lu par les lecteurs d'écran, on affiche seulement le + */
+    font-size: 0;
+}
+
+.bouton-plus::before {
+    content: "+";
+    content: "+" / "";
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 64px;
+    line-height: 1;
+}
+
+/* on ne peut pas ajouter de recette dans le livre du chef */
+.page-chef .bouton-plus {
+    display: none;
+}
+
+/* ---------- cartes (produits du frigo et recettes) ---------- */
+.cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.carte {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 15px;
+    background-color: var(--carte);
+    box-shadow: var(--ombre);
+}
+
+.carte p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.carte .carte-titre,
+.carte-lien .carte-titre {
+    margin-bottom: 6px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.carte .date {
+    color: var(--orange-texte);
+}
+
+.carte .date::first-letter {
+    text-transform: uppercase;
+}
+
+/* petit bouton « Supprimer » dans les cartes */
+.carte form button[type="submit"] {
+    width: auto;
+    min-height: 38px;
+    margin: 0;
+    padding: 6px 16px;
+    font-size: 13px;
+    box-shadow: none;
+    border: 0.5px solid var(--texte);
+}
+
+/* recettes : toute la partie gauche est un lien, avec une flèche ronde à droite */
+.carte:has(.carte-lien) {
+    padding-right: 72px;
+}
+
+.carte-lien {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.carte-lien::after {
+    content: "›";
+    content: "›" / "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-top: -21px;
+    border: 0.5px solid var(--texte);
+    border-radius: 50%;
+    background-color: var(--orange);
+    color: var(--blanc);
+    font-size: 30px;
+    line-height: 1;
+}
+
+/* ---------- pastilles d'urgence ---------- */
+.pastille {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 30px;
+    vertical-align: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.urgence_perime {
+    background-color: var(--brun);
+    color: var(--creme-clair);
+}
+
+.urgence_urgent {
+    background-color: var(--rouge-urgent);
+    color: var(--blanc);
+}
+
+.urgence_bientot {
+    background-color: var(--jaune-bientot);
+    color: var(--texte);
+}
+
+.urgence_ok {
+    border: 1px solid var(--texte);
+    color: var(--texte);
+}
+
+/* ---------- onglets Mon carnet / Livre du chef dans la page des recettes ---------- */
+.rubriques {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.rubriques a {
+    padding: 6px 16px;
+    border: 0.5px solid var(--texte);
+    border-radius: 30px;
+    background-color: var(--creme-clair);
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.page-chef .rubriques a[href$="chef"],
+.page-carnet .rubriques a[href$="carnet"] {
+    background-color: var(--orange);
+    color: var(--blanc);
+}
+
+/* ---------- formulaires ---------- */
+main form label {
+    display: block;
+    margin: 16px 0 4px;
+    font-size: 13px;
+}
+
+/* les <br> des formulaires ne servent plus : chaque champ prend déjà toute la ligne */
+main form br {
+    display: none;
+}
+
+main form input,
+main form select,
+main form textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--texte);
+    border-radius: 10px;
+    background-color: var(--blanc);
+    box-shadow: var(--ombre);
+    font-family: var(--corps);
+    font-size: 16px;
+    color: var(--texte);
+}
+
+main form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+main form input:focus-visible,
+main form select:focus-visible,
+main form textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* nouvelle recette : ingrédient et quantité côte à côte */
+main form select[name^="id_ingredient["],
+main form input[name^="quantite["] {
+    display: inline-block;
+    margin-top: 10px;
+    vertical-align: top;
+}
+
+main form select[name^="id_ingredient["] {
+    width: 60%;
+}
+
+main form input[name^="quantite["] {
+    width: calc(40% - 12px);
+    margin-left: 6px;
+}
+
+/* lien retour : affiché en haut de la page, comme sur la maquette */
+.retour {
+    order: -1;
+    margin: 20px 0 0;
+}
+
+.retour a {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.retour a::before {
+    content: "← ";
+    content: "← " / "";
+    font-size: 20px;
+}
+
+/* lien sous les formulaires de connexion et d'inscription */
+.lien-bas {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.lien-bas a {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 30px;
+    background-color: var(--creme-clair);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ---------- messages ---------- */
+.message {
+    padding: 14px 18px;
+    border: 0.5px solid var(--texte);
+    border-radius: 15px;
+    background-color: var(--creme-clair);
+}
+
+.erreurs {
+    margin: 0 0 8px;
+    padding: 12px 18px;
+    border: 1px solid var(--tomate);
+    border-radius: 15px;
+    background-color: #FCE4DF;
+    color: #8E2219;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ---------- détail d'une recette ---------- */
+.recette-infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: -8px;
+    font-size: 13px;
+}
+
+.recette-infos p {
+    margin: 0;
+}
+
+.ingredients,
+.notes {
+    padding: 14px 20px;
+    border: 1px solid var(--texte);
+    border-radius: 10px;
+    background-color: var(--blanc);
+    box-shadow: var(--ombre);
+}
+
+.ingredients {
+    margin: 0 0 20px;
+    list-style: none;
+}
+
+.ingredients li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.ingredients .quantite {
+    font-weight: 700;
+    color: var(--orange-texte);
+}
+
+/* ---------- catalogue des ingrédients ---------- */
+.catalogue {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.catalogue li {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: var(--carte);
+    box-shadow: var(--ombre);
+    font-size: 14px;
+}
+
+/* ---------- administration ---------- */
+.page-admin table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    background-color: var(--carte);
+    box-shadow: var(--ombre);
+    font-size: 14px;
+}
+
+.page-admin th {
+    padding: 10px 14px;
+    background-color: var(--brun);
+    color: var(--creme-clair);
+    font-family: var(--titre);
+    font-weight: 600;
+    text-align: left;
+}
+
+.page-admin td {
+    padding: 10px 14px;
+}
+
+/* sur téléphone, seule l'adresse e-mail peut se couper */
+.page-admin td:nth-child(3) {
+    overflow-wrap: anywhere;
+}
+
+.page-admin tbody tr:nth-child(even) {
+    background-color: var(--creme-clair);
+}
+
+/* ---------- pied de page ---------- */
+footer {
+    padding: 24px 20px;
+    text-align: center;
+    font-size: 12px;
+}
+
+footer p {
+    display: inline-block;
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 30px;
+    background-color: var(--creme-clair);
+}
+
+/* le bouton + ne doit pas cacher le pied de page */
+body:has(.bouton-plus) footer {
+    padding-bottom: 64px;
+}
+
+/* ---------- ordinateur ---------- */
+@media (min-width: 900px) {
+    body:has(.onglets) {
+        padding-bottom: 0;
+    }
+
+    .entete {
+        padding: 16px 32px;
+    }
+
+    .logo {
+        order: 0;
+        margin-right: 16px;
+    }
+
+    /* les onglets remontent dans la barre du haut */
+    .onglets {
+        position: static;
+        order: 1;
+        height: auto;
+        margin-right: auto;
+        padding: 0;
+        gap: 6px;
+        background: none;
+    }
+
+    .onglets a {
+        padding: 8px 18px;
+        border-radius: 30px;
+        font-size: 18px;
+    }
+
+    .langues {
+        order: 2;
+    }
+
+    .compte {
+        order: 3;
+    }
+
+    h1.bandeau {
+        padding: 72px 20px;
+    }
+
+    /* le bouton + redevient un bouton normal, avec son texte */
+    p:has(> .bouton-plus) {
+        align-self: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .bouton-plus {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 10px 22px;
+        border-radius: 30px;
+        font-family: var(--corps);
+        font-weight: 700;
+        font-size: 16px;
+    }
+
+    .bouton-plus::before {
+        content: "+ ";
+        content: "+ " / "";
+        font-size: 22px;
+        margin-right: 6px;
+    }
+
+    body:has(.bouton-plus) footer {
+        padding-bottom: 24px;
+    }
+}
+
+/* ---------- moins d'animations si la personne le demande ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    main form button[type="submit"]:active,
+    .bouton:active,
+    .bouton-plus:active {
+        transform: none;
+    }
+}

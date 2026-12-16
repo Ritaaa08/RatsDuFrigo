@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && count($erreurs) === 0) {
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-profil">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
@@ -106,11 +106,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && count($erreurs) === 0) {
         <p><?= htmlspecialchars(sprintf($traducteur->t('profil_role'), $traducteur->t(estAdmin() ? 'role_admin' : 'role_utilisateur'))) ?></p>
 
         <?php if ($modifie) { ?>
-            <p><?= htmlspecialchars($traducteur->t('profil_modifie')) ?></p>
+            <p class="message"><?= htmlspecialchars($traducteur->t('profil_modifie')) ?></p>
         <?php } ?>
 
         <?php if (count($erreurs) > 0) { ?>
-            <ul>
+            <ul class="erreurs">
                 <?php foreach ($erreurs as $erreur) { ?>
                     <li><?= htmlspecialchars($traducteur->t($erreur)) ?></li>
                 <?php } ?>

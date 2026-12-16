@@ -64,14 +64,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && count($erreurs) === 0) {
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-frigo">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
         <h1><?= htmlspecialchars($traducteur->t('frigo_ajouter')) ?></h1>
 
         <?php if (count($erreurs) > 0) { ?>
-            <ul>
+            <ul class="erreurs">
                 <?php foreach ($erreurs as $erreur) { ?>
                     <li><?= htmlspecialchars($traducteur->t($erreur)) ?></li>
                 <?php } ?>
@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && count($erreurs) === 0) {
             <button type="submit"><?= htmlspecialchars($traducteur->t('ajout_bouton')) ?></button>
         </form>
 
-        <p><a href="frigo.php"><?= htmlspecialchars($traducteur->t('ajout_retour')) ?></a></p>
+        <p class="retour"><a href="frigo.php"><?= htmlspecialchars($traducteur->t('ajout_retour')) ?></a></p>
     </main>
 
     <?php require __DIR__ . '/../components/footer.php'; ?>

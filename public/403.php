@@ -13,13 +13,13 @@ $titrePage = $traducteur->t('acces_refuse_titre');
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-erreur">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
         <h1><?= htmlspecialchars($traducteur->t('acces_refuse_titre')) ?></h1>
         <p><?= htmlspecialchars($traducteur->t('acces_refuse_texte')) ?></p>
-        <p><a href="index.php"><?= htmlspecialchars($traducteur->t('acces_refuse_retour')) ?></a></p>
+        <p><a class="bouton" href="index.php"><?= htmlspecialchars($traducteur->t('acces_refuse_retour')) ?></a></p>
     </main>
 
     <?php require __DIR__ . '/../components/footer.php'; ?>

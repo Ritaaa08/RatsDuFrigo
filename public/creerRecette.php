@@ -85,14 +85,14 @@ try {
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-carnet">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
         <h1><?= htmlspecialchars($traducteur->t('recette_creer')) ?></h1>
 
         <?php if (!empty($erreurs)) { ?>
-            <ul>
+            <ul class="erreurs">
                 <?php foreach ($erreurs as $erreur) { ?>
                     <li><?= htmlspecialchars($traducteur->t($erreur)) ?></li>
                 <?php } ?>
@@ -125,7 +125,7 @@ try {
 
             <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2> <?php /* suggestion de l'IA */ ?>
             <?php if ($erreurListe !== null) { ?>
-                <p><?= htmlspecialchars($traducteur->t($erreurListe)) ?></p>
+                <p class="message"><?= htmlspecialchars($traducteur->t($erreurListe)) ?></p>
             <?php } ?>
             <?php for ($i = 0; $i < 3; $i++) { /* à chaque tour on crée un menu déroulant. Maximum trois ingrédients pour le moment */ ?>
                 <select name="id_ingredient[<?= $i ?>]">
@@ -144,7 +144,7 @@ try {
             <button type="submit"><?= htmlspecialchars($traducteur->t('creer_enregistrer')) ?></button>
         </form>
 
-        <p><a href="recettes.php?rubrique=carnet"><?= htmlspecialchars($traducteur->t('creer_retour')) ?></a></p>
+        <p class="retour"><a href="recettes.php?rubrique=carnet"><?= htmlspecialchars($traducteur->t('creer_retour')) ?></a></p>
     </main>
 
     <?php require __DIR__ . '/../components/footer.php'; ?>

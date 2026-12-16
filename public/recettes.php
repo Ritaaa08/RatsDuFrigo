@@ -41,38 +41,38 @@ if (!array_key_exists($rubrique, $rubriques)) {
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-<?= $rubrique === 'carnet' ? 'carnet' : 'chef' ?>">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
-        <nav>
+        <nav class="rubriques">
             <a href="recettes.php?rubrique=chef"><?= htmlspecialchars($traducteur->t('rubrique_chef')) ?></a>
             <a href="recettes.php?rubrique=carnet"><?= htmlspecialchars($traducteur->t('rubrique_carnet')) ?></a>
         </nav>
 
-        <h1><?= htmlspecialchars($titrePage) ?></h1>
-        <p><a href="creerRecette.php"><?= htmlspecialchars($traducteur->t('recette_creer')) ?></a></p>
+        <h1 class="bandeau"><?= htmlspecialchars($titrePage) ?></h1>
+        <p><a class="bouton-plus" href="creerRecette.php"><?= htmlspecialchars($traducteur->t('recette_creer')) ?></a></p>
 
         <?php if ($erreur !== null) { ?>
-            <p><?= htmlspecialchars($traducteur->t($erreur)) ?></p>
+            <p class="message"><?= htmlspecialchars($traducteur->t($erreur)) ?></p>
         <?php } elseif (count($recettes) === 0) { ?>
-            <p><?= htmlspecialchars($traducteur->t('recettes_vide')) ?></p>
+            <p class="message"><?= htmlspecialchars($traducteur->t('recettes_vide')) ?></p>
         <?php } ?>
 
-        <ul>
+        <ul class="cartes">
             <?php foreach ($recettes as $recette) { ?>
-                <li>
-                    <a href="recette.php?id=<?= (int) $recette->getId() ?>">
-                        <?= htmlspecialchars($recette->getTitre()) ?>
+                <li class="carte">
+                    <a class="carte-lien" href="recette.php?id=<?= (int) $recette->getId() ?>">
+                        <span class="carte-titre"><?= htmlspecialchars($recette->getTitre()) ?></span>
+
+                        <?php if ($recette->getTempsPreparation() !== null) { ?>
+                            <span><?= htmlspecialchars(sprintf($traducteur->t('recette_duree'), $recette->getTempsPreparation())) ?></span>
+                        <?php } ?>
+
+                        <?php if ($recette->getIdDifficulte() !== null) { ?>
+                            <span><?= htmlspecialchars($traducteur->t(DIFFICULTES[$recette->getIdDifficulte()] ?? 'difficulte_inconnue')) ?></span>
+                        <?php } ?>
                     </a>
-
-                    <?php if ($recette->getTempsPreparation() !== null) { ?>
-                        - <?= htmlspecialchars(sprintf($traducteur->t('recette_duree'), $recette->getTempsPreparation())) ?>
-                    <?php } ?>
-
-                    <?php if ($recette->getIdDifficulte() !== null) { ?>
-                        - <?= htmlspecialchars($traducteur->t(DIFFICULTES[$recette->getIdDifficulte()] ?? 'difficulte_inconnue')) ?>
-                    <?php } ?>
 
                     <?php if ($rubrique === 'carnet') { ?>
                         <form action="supprimerRecette.php" method="POST">

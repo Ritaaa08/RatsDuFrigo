@@ -23,17 +23,17 @@ try {
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-catalogue">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
-        <h1><?= htmlspecialchars($traducteur->t('catalogue_titre')) ?></h1>
+        <h1 class="bandeau"><?= htmlspecialchars($traducteur->t('catalogue_titre')) ?></h1>
 
         <?php if ($erreur !== null) { ?>
-            <p><?= htmlspecialchars($erreur) ?></p>
+            <p class="message"><?= htmlspecialchars($erreur) ?></p>
         <?php } ?>
 
-        <ul>
+        <ul class="catalogue">
             <?php foreach ($ingredients as $ingredient) { ?>
                 <li><?= htmlspecialchars($traducteur->t('ingredient_' . $ingredient->getId(), $ingredient->getNom())) ?> (<?= htmlspecialchars($traducteur->t('categorie_' . $ingredient->getIdCategorie(), $ingredient->getCategorie())) ?>)</li>
             <?php } ?>
