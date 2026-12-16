@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/Manager.php';
 require_once __DIR__ . '/Recette.php';
+require_once __DIR__ . '/Produit.php';
 require_once __DIR__ . '/../interfaces/RecettesManagerInterface.php';
 
 class RecettesManager extends Manager implements RecettesManagerInterface {
@@ -165,5 +166,59 @@ class RecettesManager extends Manager implements RecettesManagerInterface {
         $stmt->execute();
 
         return $stmt->rowCount() > 0;
+    }
+
+    //recettes suggérées : celles qui utilisent des produits du frigo qui vont bientôt périmer (0 à 5 jours)
+    //on cherche dans les recettes de base et dans le carnet de la personne (cahier des charges : « Associations entre frigo et recettes »)
+    //classement : d'abord la recette qui sauve le produit le plus urgent, puis celle à qui il manque le moins d'ingrédients
+    public function getSuggestions(int $idUtilisateur): array {
+        //- on relie chaque recette à ses ingrédients, puis aux produits du frigo qui périment dans 0 à 5 jours
+        //- nb_sauves : combien de ces produits la recette permet d'utiliser
+        //- nb_manquants (sous-requête) : les ingrédients de la recette qu'on n'a pas du tout au frigo
+        //- LIMIT 5 : on garde l'e-mail court
+        $sql = "SELECT r.titre,
+                       MIN(p.date_peremption) AS date_plus_urgente,
+                       COUNT(DISTINCT p.id_ingredient) AS nb_sauves,
+                       (SELECT COUNT(*)
+                        FROM recettes_ingredients ri2
+                        WHERE ri2.id_recette = r.id
+                          AND ri2.id_ingredient NOT IN (
+                              SELECT p2.id_ingredient
+                              FROM produits p2
+                              WHERE p2.id_utilisateur = :idUtilisateurFrigo
+                                AND p2.id_statut_produit = :idStatutFrigo
+                                AND p2.date_peremption >= CURDATE()
+                          )
+                       ) AS nb_manquants
+                FROM recettes r
+                JOIN recettes_ingredients ri ON ri.id_recette = r.id
+                JOIN produits p ON p.id_ingredient = ri.id_ingredient
+                WHERE (r.recette_de_base = 1 OR r.id_utilisateur = :idUtilisateurCarnet)
+                  AND p.id_utilisateur = :idUtilisateur
+                  AND p.id_statut_produit = :idStatut
+                  AND p.date_peremption BETWEEN CURDATE() AND CURDATE() + INTERVAL 5 DAY
+                GROUP BY r.id, r.titre
+                ORDER BY date_plus_urgente, nb_manquants, nb_sauves DESC, r.titre
+                LIMIT 5";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':idUtilisateurFrigo', $idUtilisateur, PDO::PARAM_INT);
+        $stmt->bindValue(':idStatutFrigo', Produit::STATUT_DANS_FRIGO, PDO::PARAM_INT);
+        $stmt->bindValue(':idUtilisateurCarnet', $idUtilisateur, PDO::PARAM_INT);
+        $stmt->bindValue(':idUtilisateur', $idUtilisateur, PDO::PARAM_INT);
+        $stmt->bindValue(':idStatut', Produit::STATUT_DANS_FRIGO, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $suggestions = [];
+
+        foreach ($stmt->fetchAll() as $ligne) {
+            $suggestions[] = [
+                'titre' => $ligne['titre'],
+                'nb_sauves' => (int) $ligne['nb_sauves'],
+                'nb_manquants' => (int) $ligne['nb_manquants'],
+            ];
+        }
+
+        return $suggestions;
     }
 }
