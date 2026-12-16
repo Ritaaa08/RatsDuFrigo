@@ -34,20 +34,24 @@ if ($id === null || $id === false) {
 }
 
 $titrePage = ($erreur === null) ? $recette->getTitre() : $traducteur->t('recette_titre_defaut');
+
+//rubrique d'où vient la recette : sert pour le lien retour et pour la couleur de la page
+$rubriqueRetour = ($recette !== null && !$recette->getRecetteDeBase()) ? 'carnet' : 'chef';
 ?>
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-<?= $rubriqueRetour ?>">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
         <?php if ($erreur !== null) { ?>
-            <p><?= htmlspecialchars($traducteur->t($erreur)) ?></p>
+            <p class="message"><?= htmlspecialchars($traducteur->t($erreur)) ?></p>
         <?php } else { ?>
 
             <h1><?= htmlspecialchars($recette->getTitre()) ?></h1>
 
+            <div class="recette-infos">
             <?php if ($recette->getTempsPreparation() !== null) { ?>
                 <p><?= htmlspecialchars(sprintf($traducteur->t('recette_temps'), $recette->getTempsPreparation())) ?></p>
             <?php } ?>
@@ -62,30 +66,30 @@ $titrePage = ($erreur === null) ? $recette->getTitre() : $traducteur->t('recette
                         $traducteur->t(DIFFICULTES[$recette->getIdDifficulte()] ?? 'difficulte_inconnue')
                     )) ?></p>
             <?php } ?>
-
-            <?php if ($recette->getNotes() !== null) { ?>
-                <p><?= nl2br(htmlspecialchars($recette->getNotes())) ?></p>
-            <?php } ?>
-
-            <?php if ($recette->getLien() !== null) { ?>
-                <p><a href="<?= htmlspecialchars($recette->getLien()) ?>"><?= htmlspecialchars($traducteur->t('recette_voir')) ?></a></p>
-            <?php } ?>
+            </div>
 
             <h2><?= htmlspecialchars($traducteur->t('recette_ingredients')) ?></h2>
-            <ul>
+            <ul class="ingredients">
                 <?php foreach ($recette->getIngredients() as $ingredient) { ?>
                     <li>
-                        <?= htmlspecialchars($traducteur->t('ingredient_' . $ingredient['id_ingredient'], $ingredient['nom'])) ?>
+                        <span><?= htmlspecialchars($traducteur->t('ingredient_' . $ingredient['id_ingredient'], $ingredient['nom'])) ?></span>
                         <?php if ($ingredient['quantite'] !== null) { ?>
-                            : <?= htmlspecialchars($ingredient['quantite']) ?>
+                            <span class="quantite"><?= htmlspecialchars($ingredient['quantite']) ?></span>
                         <?php } ?>
                     </li>
                 <?php } ?>
             </ul>
+
+            <?php if ($recette->getNotes() !== null) { ?>
+                <p class="notes"><?= nl2br(htmlspecialchars($recette->getNotes())) ?></p>
+            <?php } ?>
+
+            <?php if ($recette->getLien() !== null) { ?>
+                <p><a class="bouton" href="<?= htmlspecialchars($recette->getLien()) ?>"><?= htmlspecialchars($traducteur->t('recette_voir')) ?></a></p>
+            <?php } ?>
         <?php } ?>
 
-        <?php $rubriqueRetour = ($recette !== null && !$recette->getRecetteDeBase()) ? 'carnet' : 'chef'; ?>
-        <p><a href="recettes.php?rubrique=<?= $rubriqueRetour ?>"><?= htmlspecialchars($traducteur->t('recette_retour')) ?></a></p>
+        <p class="retour"><a href="recettes.php?rubrique=<?= $rubriqueRetour ?>"><?= htmlspecialchars($traducteur->t('recette_retour')) ?></a></p>
     </main>
 
     <?php require __DIR__ . '/../components/footer.php'; ?>

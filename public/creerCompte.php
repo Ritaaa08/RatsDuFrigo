@@ -66,14 +66,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-compte">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
         <h1><?= htmlspecialchars($traducteur->t('compte_titre')) ?></h1>
 
         <?php if (count($erreurs) > 0) { ?>
-            <ul>
+            <ul class="erreurs">
                 <?php foreach ($erreurs as $erreur) { ?>
                     <li><?= htmlspecialchars($traducteur->t($erreur)) ?></li>
                 <?php } ?>
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit"><?= htmlspecialchars($traducteur->t('compte_bouton')) ?></button>
         </form>
 
-        <p><a href="login.php"><?= htmlspecialchars($traducteur->t('compte_deja_inscrit')) ?></a></p>
+        <p class="lien-bas"><a href="login.php"><?= htmlspecialchars($traducteur->t('compte_deja_inscrit')) ?></a></p>
     </main>
 
     <?php require __DIR__ . '/../components/footer.php'; ?>

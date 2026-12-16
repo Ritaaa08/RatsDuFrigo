@@ -63,13 +63,13 @@ if ($erreur === null && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['e
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-frigo">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
-        <h1><?= htmlspecialchars($traducteur->t('nav_frigo')) ?></h1>
+        <h1 class="bandeau"><?= htmlspecialchars($traducteur->t('nav_frigo')) ?></h1>
 
-        <p><a href="ajouter-produit.php"><?= htmlspecialchars($traducteur->t('frigo_ajouter')) ?></a></p>
+        <p><a class="bouton-plus" href="ajouter-produit.php"><?= htmlspecialchars($traducteur->t('frigo_ajouter')) ?></a></p>
 
         <form action="frigo.php" method="POST">
             <button type="submit" name="envoyer_critique" value="1"><?= htmlspecialchars($traducteur->t('frigo_mail_bouton')) ?></button>
@@ -80,18 +80,22 @@ if ($erreur === null && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['e
         <?php } ?>
 
         <?php if ($erreur !== null) { ?>
-            <p><?= htmlspecialchars($erreur) ?></p>
+            <p class="message"><?= htmlspecialchars($erreur) ?></p>
         <?php } elseif (count($produits) === 0) { ?>
-            <p><?= htmlspecialchars($traducteur->t('frigo_vide')) ?></p>
+            <p class="message"><?= htmlspecialchars($traducteur->t('frigo_vide')) ?></p>
         <?php } ?>
 
-        <ul>
+        <ul class="cartes">
             <?php foreach ($produits as $produit) { ?>
-                <li>
-                    <?= htmlspecialchars($traducteur->t('ingredient_' . $produit->getIdIngredient(), $produit->getNomIngredient())) ?>
-                    × <?= htmlspecialchars($produit->getQuantite()) ?>
-                    — <?= htmlspecialchars($traducteur->t('frigo_a_consommer')) ?> <?= htmlspecialchars(date($traducteur->t('format_date'), strtotime($produit->getDatePeremption()))) ?>
-                    (<?= htmlspecialchars($traducteur->t($produit->getUrgence())) ?>)
+                <li class="carte">
+                    <div class="carte-texte">
+                        <p class="carte-titre">
+                            <?= htmlspecialchars($traducteur->t('ingredient_' . $produit->getIdIngredient(), $produit->getNomIngredient())) ?>
+                            <span class="pastille <?= htmlspecialchars($produit->getUrgence()) ?>"><?= htmlspecialchars($traducteur->t($produit->getUrgence())) ?></span>
+                        </p>
+                        <p>× <?= htmlspecialchars($produit->getQuantite()) ?></p>
+                        <p class="date"><?= htmlspecialchars($traducteur->t('frigo_a_consommer')) ?> <?= htmlspecialchars(date($traducteur->t('format_date'), strtotime($produit->getDatePeremption()))) ?></p>
+                    </div>
                     <form action="supprimer-produit.php" method="POST">
                         <input type="hidden" name="id" value="<?= htmlspecialchars($produit->getId()) ?>">
                         <button type="submit"><?= htmlspecialchars($traducteur->t('bouton_supprimer')) ?></button>

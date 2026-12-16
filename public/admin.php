@@ -24,7 +24,7 @@ try {
 
 <?php require __DIR__ . '/../components/head.php'; ?>
 
-<body>
+<body class="page-admin">
     <?php require __DIR__ . '/../components/header.php'; ?>
 
     <main>
@@ -32,7 +32,7 @@ try {
         <p><?= htmlspecialchars($traducteur->t('admin_texte')) ?></p>
 
         <?php if ($erreur !== null) { ?>
-            <p><?= htmlspecialchars($traducteur->t($erreur)) ?></p>
+            <p class="message"><?= htmlspecialchars($traducteur->t($erreur)) ?></p>
         <?php } ?>
 
         <table>
