@@ -14,6 +14,7 @@ $traductions = [
         'mail_critique_aucune_recette' => "Je n'ai trouvé aucune recette avec ce que j'ai à l'intérieur. Un petit tour au marché ?",
         'mail_critique_fin' => 'Allez, à tes casseroles !',
         'mail_critique_signature' => 'Ton frigo (et les Rats du Frigo)',
+        'mail_critique_recette_complete' => "%s : sauve %d produit(s) de mes étagères, et tu as déjà tout ce qu'il faut !",
 
         //bouton d'envoi dans public/frigo.php
         'frigo_mail_bouton' => 'Recevoir la critique de mon frigo par e-mail',
@@ -183,6 +184,7 @@ $traductions = [
         'mail_critique_aucune_recette' => "I couldn't find a single recipe with what I've got inside. Time for a trip to the market?",
         'mail_critique_fin' => 'Now go grab your pans!',
         'mail_critique_signature' => 'Your fridge (and the Rats du Frigo)',
+        'mail_critique_recette_complete' => '%s: saves %d product(s) from my shelves, and you already have everything!',
 
         //bouton d'envoi dans public/frigo.php
         'frigo_mail_bouton' => 'Get my fridge review by e-mail',
