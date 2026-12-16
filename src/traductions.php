@@ -23,6 +23,7 @@ $traductions = [
         //erreurs d'envoi (renvoyées par src/classes/Mailer.php)
         'erreur_mail_config' => "Ton frigo est en pause : l'envoi d'e-mails n'est pas disponible pour le moment.",
         'erreur_mail_envoi' => "Oups, la lettre de ton frigo s'est perdue en route. Réessaie plus tard.",
+        'erreur_mail_utilisateur' => "Ton compte est introuvable : reconnecte-toi.",
 
         //public/admin.php
         'admin_titre' => 'Administration',
@@ -193,6 +194,7 @@ $traductions = [
         //erreurs d'envoi (renvoyées par src/classes/Mailer.php)
         'erreur_mail_config' => 'Your fridge lost its pen: sending e-mails is not available at the moment.',
         'erreur_mail_envoi' => "Oops, your fridge's letter got lost on the way. Please try again later.",
+        'erreur_mail_utilisateur' => 'Your account could not be found: please log in again.',
 
         //public/admin.php
         'admin_titre' => 'Administration',
